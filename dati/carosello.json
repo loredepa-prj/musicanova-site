@@ -1,5 +1,14 @@
 [
-  { "foto": "img/foto/banda-concerto.svg", "didascalia": "La Banda musicale in concerto" },
-  { "foto": "img/foto/majorettes-sfilata.svg", "didascalia": "Le Majorettes in sfilata" },
-  { "foto": "img/foto/scuola-lezione.svg", "didascalia": "La nostra scuola di musica" }
+  {
+    "foto": "img/foto/Foto_concerto_alta_risoluzione.png",
+    "didascalia": "La Banda musicale in concerto"
+  },
+  {
+    "foto": "img/foto/majorettes-sfilata.svg",
+    "didascalia": "Le Majorettes in sfilata"
+  },
+  {
+    "foto": "img/foto/scuola-lezione.svg",
+    "didascalia": "La nostra scuola di musica"
+  }
 ]
