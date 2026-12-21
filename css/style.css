@@ -47,7 +47,8 @@ a { color: var(--blu); }
   font-weight: bold;
   line-height: 1.1;
 }
-.logo-immagine { width: 48px; height: 48px; }
+.logo-immagine { height: 48px; width: auto; max-width: 120px; object-fit: contain; }
+.footer-logo { display: block; height: 64px; width: auto; max-width: 200px; margin: 0 auto 0.75rem; }
 .logo small { font-weight: normal; opacity: 0.85; }
 
 /* ---------- MENU A TENDINA ---------- */
