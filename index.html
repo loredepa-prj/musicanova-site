@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusiCanova Possagno</title>
+  <meta name="description" content="Associazione MusiCanova Possagno: banda, majorettes, scuola di musica, MusicAbili e Yoga e Musica.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       HEADER (uguale in tutte le pagine)
+       Per aggiungere una pagina al menu: aggiungi una riga <li> qui sotto.
+       ===================================================== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <!-- Logo provvisorio: per mettere quello vero basta sostituire il file img/logo-provvisorio.svg -->
+      <img src="img/logo-provvisorio.svg" alt="" class="logo-immagine">
+      <span class="logo-testo">MusiCanova<br><small>Possagno</small></span>
+    </a>
+
+    <button class="menu-bottone" id="menu-bottone" aria-expanded="false" aria-controls="menu">
+      Menu <span class="menu-icona">☰</span>
+    </button>
+
+    <nav class="menu" id="menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="associazione.html">Chi siamo</a></li>
+        <li><a href="eventi.html">Eventi e news</a></li>
+        <li><a href="scuola-musica.html">Scuola di musica</a></li>
+        <li><a href="majorettes.html">Majorettes</a></li>
+        <li><a href="musicabili.html">MusicAbili</a></li>
+        <li><a href="yoga-musica.html">Yoga e Musica</a></li>
+        <li><a href="insegnanti.html">Insegnanti</a></li>
+        <li><a href="galleria.html">Fotogallery</a></li>
+        <li><a href="contatti.html">Contatti</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         IMMAGINI CHE SCORRONO
+         Per cambiare le foto: sostituisci i file in img/ oppure cambia "src".
+         Per aggiungerne una: copia un blocco <div class="slide">.
+         ===================================================== -->
+    <section class="carosello" aria-label="Foto in evidenza">
+      <div class="slide attiva">
+        <img src="img/foto-1.svg" alt="La banda in concerto">
+        <p class="slide-didascalia">La banda in concerto</p>
+      </div>
+      <div class="slide">
+        <img src="img/foto-2.svg" alt="Le majorettes in sfilata">
+        <p class="slide-didascalia">Le majorettes in sfilata</p>
+      </div>
+      <div class="slide">
+        <img src="img/foto-3.svg" alt="Lezione alla scuola di musica">
+        <p class="slide-didascalia">La nostra scuola di musica</p>
+      </div>
+
+      <button class="carosello-freccia sinistra" id="slide-prec" aria-label="Foto precedente">‹</button>
+      <button class="carosello-freccia destra" id="slide-succ" aria-label="Foto successiva">›</button>
+    </section>
+
+    <!-- =====================================================
+         PRESENTAZIONE
+         ===================================================== -->
+    <section class="sezione presentazione">
+      <h1>MusiCanova Possagno</h1>
+      <p class="sottotitolo">Musica, festa e comunità a Possagno.</p>
+      <p>
+        [Testo provvisorio] Siamo un'associazione musicale che riunisce la banda,
+        le majorettes e una scuola di musica aperta a tutte le età. Portiamo la
+        musica nelle piazze, nelle feste e nelle occasioni importanti del paese,
+        e crediamo che la musica sia di tutti: per questo seguiamo anche progetti
+        come MusicAbili e Yoga e Musica.
+      </p>
+      <a href="associazione.html" class="bottone">Scopri chi siamo</a>
+    </section>
+
+    <!-- =====================================================
+         PROSSIMI EVENTI
+         Per aggiungere un evento: copia un blocco <article class="evento">.
+         ===================================================== -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Prossimi eventi</h2>
+      <div class="griglia">
+        <article class="evento">
+          <div class="evento-data"><span>6</span>GEN</div>
+          <div>
+            <h3>Concerto dell'Epifania</h3>
+            <p>Ore 17:00 · Chiesa di Possagno</p>
+          </div>
+        </article>
+        <article class="evento">
+          <div class="evento-data"><span>14</span>FEB</div>
+          <div>
+            <h3>Sfilata di Carnevale</h3>
+            <p>Ore 14:30 · Piazza di Possagno</p>
+          </div>
+        </article>
+        <article class="evento">
+          <div class="evento-data"><span>25</span>APR</div>
+          <div>
+            <h3>Festa della Liberazione</h3>
+            <p>Ore 10:00 · Monumento ai Caduti</p>
+          </div>
+        </article>
+      </div>
+      <p class="centrato"><a href="eventi.html" class="bottone">Tutti gli eventi</a></p>
+    </section>
+
+    <!-- =====================================================
+         ULTIME NEWS
+         ===================================================== -->
+    <section class="sezione">
+      <h2>Ultime news</h2>
+      <div class="griglia">
+        <article class="news">
+          <p class="news-data">15 dicembre 2026</p>
+          <h3>Aperte le iscrizioni ai corsi 2027</h3>
+          <p>[Testo provvisorio] Dal mese di gennaio ripartono i corsi di strumento e di majorettes.</p>
+        </article>
+        <article class="news">
+          <p class="news-data">2 dicembre 2026</p>
+          <h3>Grazie per il concerto di Natale</h3>
+          <p>[Testo provvisorio] Un grazie a tutti quelli che sono venuti ad ascoltarci.</p>
+        </article>
+        <article class="news">
+          <p class="news-data">10 novembre 2026</p>
+          <h3>Nuovi strumenti per la banda</h3>
+          <p>[Testo provvisorio] Grazie al contributo di soci e sponsor abbiamo nuovi strumenti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LE NOSTRE ATTIVITÀ (riquadri cliccabili)
+         Ogni riquadro porta alla pagina dell'attività.
+         ===================================================== -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Le nostre attività</h2>
+      <div class="griglia">
+        <a href="associazione.html" class="scheda">
+          <span class="scheda-icona">🎺</span>
+          <h3>La Banda</h3>
+          <p>Concerti, servizi e manifestazioni durante tutto l'anno.</p>
+        </a>
+        <a href="scuola-musica.html" class="scheda">
+          <span class="scheda-icona">🎼</span>
+          <h3>Scuola di musica</h3>
+          <p>Corsi di strumento per bambini e adulti. Prenota una lezione di prova.</p>
+        </a>
+        <a href="majorettes.html" class="scheda">
+          <span class="scheda-icona">✨</span>
+          <h3>Majorettes</h3>
+          <p>Coreografie, sfilate e tanta energia.</p>
+        </a>
+        <a href="musicabili.html" class="scheda">
+          <span class="scheda-icona">🤝</span>
+          <h3>MusicAbili</h3>
+          <p>Musicoterapia per persone con disabilità.</p>
+        </a>
+        <a href="yoga-musica.html" class="scheda">
+          <span class="scheda-icona">🧘</span>
+          <h3>Yoga e Musica</h3>
+          <p>Lo yoga accompagnato dalla musica dal vivo.</p>
+        </a>
+        <a href="galleria.html" class="scheda">
+          <span class="scheda-icona">📷</span>
+          <h3>Fotogallery</h3>
+          <p>Le foto dei nostri eventi.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER: contatti e dove trovarci (uguale in tutte le pagine)
+       ===================================================== -->
+  <footer class="footer">
+    <div class="footer-colonne">
+      <div>
+        <h3>Contatti</h3>
+        <p>
+          Email: [da inserire]<br>
+          Telefono: [da inserire]
+        </p>
+      </div>
+      <div>
+        <h3>Dove trovarci</h3>
+        <p>
+          [Indirizzo della sede da inserire]<br>
+          Possagno (TV)
+        </p>
+        <!-- Più avanti si può mettere qui una mappa di Google Maps o OpenStreetMap -->
+        <a href="https://www.openstreetmap.org/search?query=Possagno" target="_blank" rel="noopener">Apri la mappa</a>
+      </div>
+      <div>
+        <h3>Seguici</h3>
+        <p>
+          <a href="#">Facebook</a><br>
+          <a href="#">Instagram</a>
+        </p>
+      </div>
+    </div>
+    <p class="footer-fondo">© 2026 Associazione MusiCanova Possagno</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
