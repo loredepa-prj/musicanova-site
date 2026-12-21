@@ -1,72 +1,101 @@
 [
   {
     "id": "maestro-banda",
-    "nome": "[Nome Cognome]",
-    "ruolo": "Maestro della Banda musicale · Ottoni",
-    "sezioni": ["banda", "scuola"],
-    "foto": "",
-    "breve": "Dirige la Banda musicale e insegna tromba e flicorno.",
-    "descrizione": "[Testo provvisorio] Diplomato in tromba al Conservatorio, dirige la Banda dal 2015. Ha suonato in diverse orchestre di fiati del Veneto.",
-    "palmares": ["Diploma in tromba al Conservatorio", "Primo premio al concorso bandistico regionale (anno)", "Direttore della Banda dal 2015"]
+    "nome": "Joseph Ferraro",
+    "ruolo": "Maestro della Banda musicale",
+    "sezioni": [
+      "banda",
+      "scuola"
+    ],
+    "breve": "Dirige la Banda musicale e insegna clarinetto e sassofono",
+    "descrizione": "Diplomato in clarinetto al Conservatorio, dirige la Banda dal 2023.",
+    "palmares": [
+      "Diploma in clarinetto al Conservatorio",
+      "Primo premio al concorso bandistico regionale (anno)",
+      "Direttore della Banda dal 2023"
+    ]
   },
   {
     "id": "insegnante-legni",
     "nome": "[Nome Cognome]",
     "ruolo": "Insegnante di legni",
-    "sezioni": ["scuola", "junior-band"],
-    "foto": "",
+    "sezioni": [
+      "scuola",
+      "junior-band"
+    ],
     "breve": "Insegna flauto, clarinetto e sassofono e segue la Junior Band.",
     "descrizione": "[Testo provvisorio] Clarinettista, insegna nella scuola da diversi anni e prepara i ragazzi della Junior Band.",
-    "palmares": ["Diploma in clarinetto", "Responsabile della Junior Band"]
+    "palmares": [
+      "Diploma in clarinetto",
+      "Responsabile della Junior Band"
+    ]
   },
   {
     "id": "insegnante-percussioni",
     "nome": "[Nome Cognome]",
     "ruolo": "Insegnante di percussioni",
-    "sezioni": ["scuola"],
-    "foto": "",
+    "sezioni": [
+      "scuola"
+    ],
     "breve": "Insegna batteria e percussioni da banda.",
     "descrizione": "[Testo provvisorio] Batterista e percussionista, suona in vari gruppi della zona.",
-    "palmares": ["Diploma in strumenti a percussione"]
+    "palmares": [
+      "Diploma in strumenti a percussione"
+    ]
   },
   {
     "id": "insegnante-propedeutica",
     "nome": "[Nome Cognome]",
     "ruolo": "Insegnante di propedeutica musicale",
-    "sezioni": ["scuola"],
-    "foto": "",
+    "sezioni": [
+      "scuola"
+    ],
     "breve": "Accompagna i più piccoli nel primo incontro con la musica.",
     "descrizione": "[Testo provvisorio] Esperta di didattica musicale per l'infanzia.",
-    "palmares": ["Formazione in didattica musicale (metodo...)"]
+    "palmares": [
+      "Formazione in didattica musicale (metodo...)"
+    ]
   },
   {
     "id": "istruttrice-majorettes",
     "nome": "[Nome Cognome]",
     "ruolo": "Istruttrice Majorettes",
-    "sezioni": ["majorettes"],
-    "foto": "",
+    "sezioni": [
+      "majorettes"
+    ],
     "breve": "Cura coreografie e allenamenti del gruppo Majorettes.",
     "descrizione": "[Testo provvisorio] Ex majorette, allena il gruppo e prepara le coreografie per sfilate e raduni.",
-    "palmares": ["Istruttrice federale (anno)", "Coreografie premiate ai raduni provinciali"]
+    "palmares": [
+      "Istruttrice federale (anno)",
+      "Coreografie premiate ai raduni provinciali"
+    ]
   },
   {
     "id": "musicoterapeuta",
     "nome": "[Nome Cognome]",
     "ruolo": "Musicoterapeuta · MusicAbili",
-    "sezioni": ["musicabili"],
-    "foto": "",
+    "sezioni": [
+      "musicabili"
+    ],
     "breve": "Segue gli incontri di musicoterapia del progetto MusicAbili.",
     "descrizione": "[Testo provvisorio] Musicoterapeuta diplomata, lavora con persone con disabilità da molti anni.",
-    "palmares": ["Diploma in musicoterapia", "Collaborazioni con centri diurni del territorio"]
+    "palmares": [
+      "Diploma in musicoterapia",
+      "Collaborazioni con centri diurni del territorio"
+    ]
   },
   {
     "id": "insegnante-yoga",
     "nome": "[Nome Cognome]",
     "ruolo": "Insegnante di yoga",
-    "sezioni": ["yoga"],
-    "foto": "",
+    "sezioni": [
+      "yoga"
+    ],
     "breve": "Conduce le lezioni di Yoga e Musica.",
     "descrizione": "[Testo provvisorio] Insegnante di yoga certificata, unisce la pratica allo studio del suono e del respiro.",
-    "palmares": ["Certificazione insegnante yoga (ore, scuola)", "Corsi di formazione su suono e meditazione"]
+    "palmares": [
+      "Certificazione insegnante yoga (ore, scuola)",
+      "Corsi di formazione su suono e meditazione"
+    ]
   }
 ]
