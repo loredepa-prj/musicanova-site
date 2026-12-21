@@ -1,0 +1,18 @@
+[
+  {
+    "album": "Concerto di Natale 2026",
+    "data": "2026-12-08",
+    "foto": [
+      { "foto": "img/foto/banda-concerto.svg", "didascalia": "La Banda sul palco" },
+      { "foto": "img/foto/scuola-lezione.svg", "didascalia": "Gli allievi della scuola" }
+    ]
+  },
+  {
+    "album": "Sfilata di Carnevale 2026",
+    "data": "2026-02-15",
+    "foto": [
+      { "foto": "img/foto/majorettes-sfilata.svg", "didascalia": "Le Majorettes in piazza" },
+      { "foto": "img/foto/banda-concerto.svg", "didascalia": "La Banda in sfilata" }
+    ]
+  }
+]

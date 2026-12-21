@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scuola di musica · MusiCanova Possagno</title>
+  <meta name="description" content="Corsi di strumento della scuola di musica MusiCanova a Possagno e modulo per prenotare una lezione di prova.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Scuola di musica</h1>
+      <p>Corsi di strumento per bambini, ragazzi e adulti.</p>
+    </section>
+
+    <section class="sezione">
+      <div class="due-colonne">
+        <div>
+          <h2>Imparare a suonare insieme</h2>
+          <p>[Testo provvisorio] La scuola prepara i musicisti di domani: si parte dalla teoria e dallo strumento, e quando si è pronti si entra a suonare nella Banda musicale.</p>
+          <a href="insegnanti.html" class="bottone">Conosci gli insegnanti</a>
+        </div>
+        <img src="img/foto/scuola-lezione.svg" alt="Una lezione alla scuola di musica">
+      </div>
+    </section>
+
+    <section class="sezione sfondo-chiaro">
+      <h2>I corsi</h2>
+      <div class="griglia">
+        <div class="riquadro"><h3>Propedeutica musicale</h3><p>[Testo provvisorio] Per bambini dai 4 ai 6 anni: ritmo, canto e gioco.</p></div>
+        <div class="riquadro"><h3>Legni</h3><p>[Testo provvisorio] Flauto, clarinetto, sassofono.</p></div>
+        <div class="riquadro"><h3>Ottoni</h3><p>[Testo provvisorio] Tromba, trombone, corno, flicorno, basso tuba.</p></div>
+        <div class="riquadro"><h3>Percussioni</h3><p>[Testo provvisorio] Batteria e percussioni da banda.</p></div>
+        <div class="riquadro"><h3>Teoria e solfeggio</h3><p>[Testo provvisorio] Lezioni di gruppo per tutti gli allievi.</p></div>
+        <div class="riquadro"><h3>Orari e costi</h3><p>[Da inserire] Giorni, orari e quote.</p></div>
+      </div>
+    </section>
+
+    <!-- MODULO LEZIONE DI PROVA (non ancora collegato: vedi js/comune.js) -->
+    <section class="sezione" id="prova">
+      <h2>Prenota una lezione di prova</h2>
+      <p class="centrato">Compila il modulo: ti ricontatteremo per fissare il giorno.</p>
+      <form class="modulo da-collegare">
+        <label>Nome e cognome dell'allievo
+          <input type="text" name="nome" required>
+        </label>
+        <label>Età
+          <input type="number" name="eta" min="3" max="99" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Telefono
+          <input type="tel" name="telefono">
+        </label>
+        <label class="intero">Corso che ti interessa
+          <select name="corso" required>
+            <option value="">Scegli…</option>
+            <option>Propedeutica musicale</option>
+            <option>Legni (flauto, clarinetto, sassofono)</option>
+            <option>Ottoni (tromba, trombone, corno…)</option>
+            <option>Percussioni</option>
+            <option>Majorettes</option>
+            <option>Non lo so ancora</option>
+          </select>
+        </label>
+        <label class="intero">Note o disponibilità
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <label class="intero consenso">
+          <input type="checkbox" name="privacy" required>
+          Acconsento al trattamento dei dati per essere ricontattato.
+        </label>
+        <p class="intero modulo-avviso" hidden></p>
+        <div class="intero"><button type="submit" class="bottone">Invia la richiesta</button></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "data": "2027-01-06",
+    "ora": "17:00",
+    "titolo": "Concerto dell'Epifania",
+    "luogo": "Chiesa di Possagno",
+    "descrizione": "Il tradizionale concerto di inizio anno con la Banda musicale."
+  },
+  {
+    "data": "2027-02-14",
+    "ora": "14:30",
+    "titolo": "Sfilata di Carnevale",
+    "luogo": "Piazza di Possagno",
+    "descrizione": "Banda e Majorettes sfilano per le vie del paese."
+  },
+  {
+    "data": "2027-04-25",
+    "ora": "10:00",
+    "titolo": "Festa della Liberazione",
+    "luogo": "Monumento ai Caduti",
+    "descrizione": "Servizio della Banda per la cerimonia ufficiale."
+  },
+  {
+    "data": "2026-12-08",
+    "ora": "20:30",
+    "titolo": "Concerto di Natale",
+    "luogo": "Teatro di Possagno",
+    "descrizione": "Concerto natalizio della Banda e degli allievi della scuola."
+  }
+]

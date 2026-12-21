@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti · MusiCanova Possagno</title>
+  <meta name="description" content="Contatti, indirizzo e mappa dell'associazione MusiCanova Possagno.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Contatti</h1>
+      <p>Scrivici per informazioni su corsi, eventi e servizi della Banda.</p>
+    </section>
+
+    <section class="sezione">
+      <div class="griglia">
+        <div class="riquadro"><h3>Email</h3><p>[Da inserire]</p></div>
+        <div class="riquadro"><h3>Telefono</h3><p>[Da inserire]</p></div>
+        <div class="riquadro"><h3>Sede</h3><p>[Indirizzo da inserire]<br>Possagno (TV)</p></div>
+      </div>
+    </section>
+
+    <!-- MODULO CONTATTI (non ancora collegato: vedi js/comune.js) -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Scrivici</h2>
+      <form class="modulo da-collegare">
+        <label>Nome e cognome
+          <input type="text" name="nome" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label class="intero">Messaggio
+          <textarea name="messaggio" rows="5" required></textarea>
+        </label>
+        <label class="intero consenso">
+          <input type="checkbox" name="privacy" required>
+          Acconsento al trattamento dei dati per essere ricontattato.
+        </label>
+        <p class="intero modulo-avviso" hidden></p>
+        <div class="intero"><button type="submit" class="bottone">Invia</button></div>
+      </form>
+    </section>
+
+    <!-- MAPPA: quando avremo l'indirizzo esatto si sposta il segnaposto -->
+    <section class="sezione" id="mappa">
+      <h2>Dove trovarci</h2>
+      <iframe class="mappa" title="Mappa di Possagno"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=11.862%2C45.842%2C11.898%2C45.862&amp;layer=mapnik&amp;marker=45.852%2C11.880"
+        loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>
