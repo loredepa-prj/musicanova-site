@@ -23,10 +23,10 @@ const MENU = [
 // ---------- INVIO DEI MODULI ----------
 // I moduli (lezione di prova, domande, contatti) vengono inviati per email
 // con il servizio gratuito Web3Forms (https://web3forms.com).
-// Per attivarli: crea la chiave gratuita su web3forms.com con l'email
-// dell'associazione e incollala qui tra le virgolette.
-// Finché resta vuota, i moduli funzionano solo "per prova" e non inviano nulla.
-const CHIAVE_MODULI = "";
+// La chiave qui sotto è quella dell'associazione (creata su web3forms.com):
+// non è segreta, serve solo a dire a Web3Forms a quale email inviare.
+// Se la si svuota (""), i moduli tornano a funzionare solo "per prova".
+const CHIAVE_MODULI = "36e63c37-2358-4fea-9978-f420c2dc2a87";
 
 // ---------- HEADER ----------
 const header = document.getElementById("header");
