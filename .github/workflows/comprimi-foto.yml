@@ -1,0 +1,75 @@
+# Comprime da sola le foto caricate (dal pannello o a mano) nella cartella img/.
+# Il lavoro vero lo fa strumenti/comprimi_foto.py.
+# Niente giri infiniti: il salvataggio fatto da questo automatismo (con GITHUB_TOKEN)
+# non fa ripartire l'automatismo stesso.
+name: Comprimi foto
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "img/**.jpg"
+      - "img/**.jpeg"
+      - "img/**.JPG"
+      - "img/**.JPEG"
+      - "img/**.png"
+      - "img/**.PNG"
+      - "img/**.webp"
+  workflow_dispatch: # si può lanciare a mano da GitHub (scheda Actions) per comprimere tutte le foto
+
+permissions:
+  contents: write # per salvare le foto compresse
+  pages: write    # per chiedere a GitHub Pages di ripubblicare il sito
+
+concurrency:
+  group: comprimi-foto
+  cancel-in-progress: false
+
+jobs:
+  comprimi:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install Pillow
+
+      - name: Trova le foto da comprimere
+        id: foto
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            find img -type f > elenco.txt
+          else
+            git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- img > elenco.txt
+          fi
+          cat elenco.txt
+
+      - name: Comprimi
+        run: |
+          tr '\n' '\0' < elenco.txt | xargs -0 -r python strumenti/comprimi_foto.py
+          rm elenco.txt
+
+      - name: Salva le foto compresse
+        run: |
+          if git diff --quiet; then
+            echo "Nessuna foto da salvare."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Foto compresse in automatico"
+          # se nel frattempo qualcuno ha salvato altro, si mette in coda alle sue modifiche
+          for tentativo in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+          # chiede a GitHub Pages di ripubblicare il sito con le foto leggere
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
