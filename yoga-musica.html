@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga e Musica · MusiCanova Possagno</title>
+  <meta name="description" content="Yoga e Musica: lezioni di yoga accompagnate dalla musica dal vivo a Possagno, con domande frequenti e modulo di iscrizione.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Yoga e Musica</h1>
+      <p>Lo yoga accompagnato dalla musica dal vivo.</p>
+    </section>
+
+    <section class="sezione">
+      <div class="due-colonne">
+        <img src="img/foto/scuola-lezione.svg" alt="Una lezione di Yoga e Musica">
+        <div>
+          <h2>Il progetto</h2>
+          <p>[Testo provvisorio] Un percorso che unisce la pratica dello yoga al suono degli strumenti suonati dal vivo, per un momento di rilassamento, respiro e ascolto.</p>
+          <p>[Testo provvisorio] Le lezioni sono adatte a tutti, anche a chi non ha mai fatto yoga.</p>
+          <a href="#partecipa" class="bottone">Voglio partecipare</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'INSEGNANTE: da dati/insegnanti.json (sezione "yoga"); compare anche nella pagina Insegnanti -->
+    <section class="sezione sfondo-chiaro">
+      <h2>L'insegnante</h2>
+      <div class="griglia" id="insegnanti" data-sezione="yoga"></div>
+    </section>
+
+    <section class="sezione">
+      <h2>Progetti collegati</h2>
+      <div class="griglia">
+        <div class="riquadro"><h3>Lezioni settimanali</h3><p>[Da inserire] Giorno, orario e sede.</p></div>
+        <div class="riquadro"><h3>Yoga al parco</h3><p>[Testo provvisorio] In estate, lezioni all'aperto con musica dal vivo.</p></div>
+        <div class="riquadro"><h3>Suono e meditazione</h3><p>[Da inserire] Incontri speciali con campane tibetane e altri strumenti.</p></div>
+      </div>
+    </section>
+
+    <section class="sezione sfondo-chiaro">
+      <h2>Foto</h2>
+      <div id="foto-sezione" data-sezione="yoga"></div>
+    </section>
+
+    <!-- DOMANDE FREQUENTI: per aggiungerne una copia un blocco <details> -->
+    <section class="sezione">
+      <h2>Domande frequenti</h2>
+      <div class="faq">
+        <details>
+          <summary>Devo avere già esperienza di yoga?</summary>
+          <p>[Testo provvisorio] No, le lezioni sono adatte anche ai principianti.</p>
+        </details>
+        <details>
+          <summary>Cosa devo portare?</summary>
+          <p>[Testo provvisorio] Un tappetino, abiti comodi e una coperta leggera.</p>
+        </details>
+        <details>
+          <summary>Quanto costa?</summary>
+          <p>[Da inserire] Costo della singola lezione o del pacchetto.</p>
+        </details>
+        <details>
+          <summary>Posso fare una lezione di prova?</summary>
+          <p>[Testo provvisorio] Sì, la prima lezione è gratuita. Scrivici con il modulo qui sotto.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- MODULO: le richieste arrivano per email (vedi CHIAVE_MODULI in js/comune.js) -->
+    <section class="sezione sfondo-chiaro modulo-centro" id="partecipa">
+      <h2>Partecipa o fai una domanda</h2>
+      <p>Chiedi di partecipare a una lezione o scrivici la tua domanda: ti rispondiamo noi.</p>
+      <form class="modulo">
+        <input type="hidden" name="modulo" value="Yoga e Musica">
+        <label>Nome e cognome
+          <input type="text" name="nome" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Telefono
+          <input type="tel" name="telefono">
+        </label>
+        <label>Cosa ti interessa?
+          <select name="richiesta" required>
+            <option>Partecipare a una lezione di prova</option>
+            <option>Iscrivermi al corso</option>
+            <option>Ho una domanda</option>
+          </select>
+        </label>
+        <label class="intero">Messaggio
+          <textarea name="messaggio" rows="4"></textarea>
+        </label>
+        <label class="intero consenso">
+          <input type="checkbox" name="privacy" value="sì" required>
+          Acconsento al trattamento dei dati per essere ricontattato.
+        </label>
+        <p class="intero modulo-avviso" hidden></p>
+        <div class="intero"><button type="submit" class="bottone">Invia</button></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

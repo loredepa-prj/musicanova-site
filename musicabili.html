@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicAbili · MusiCanova Possagno</title>
+  <meta name="description" content="MusicAbili: il progetto di musicoterapia per persone con disabilità di MusiCanova Possagno.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>MusicAbili</h1>
+      <p>La musica come strumento per stare bene insieme.</p>
+    </section>
+
+    <section class="sezione">
+      <div class="due-colonne">
+        <div>
+          <h2>Il progetto</h2>
+          <p>[Testo provvisorio] MusicAbili è il progetto di musicoterapia dell'associazione dedicato a persone con disabilità. Attraverso il suono, il ritmo e il canto si lavora sulla comunicazione, sulla relazione e sul benessere.</p>
+          <p>[Testo provvisorio] Qui si può raccontare come è nato il progetto, con chi collaboriamo e quali risultati abbiamo visto.</p>
+        </div>
+        <img src="img/foto/banda-concerto.svg" alt="Un incontro di MusicAbili">
+      </div>
+    </section>
+
+    <section class="sezione sfondo-chiaro">
+      <h2>Cosa facciamo</h2>
+      <div class="griglia">
+        <div class="riquadro"><h3>🥁 Ritmo e movimento</h3><p>[Testo provvisorio] Percussioni e giochi ritmici per esprimersi e coordinarsi.</p></div>
+        <div class="riquadro"><h3>🎤 Voce e canto</h3><p>[Testo provvisorio] Canzoni e vocalità per comunicare emozioni.</p></div>
+        <div class="riquadro"><h3>🤝 Suonare insieme</h3><p>[Testo provvisorio] Piccoli momenti di musica d'insieme, anche con i musicisti della Banda.</p></div>
+        <div class="riquadro"><h3>👥 A chi è rivolto</h3><p>[Da inserire] Età, tipo di percorso, gruppi o incontri individuali.</p></div>
+        <div class="riquadro"><h3>📅 Quando e dove</h3><p>[Da inserire] Giorno, orario e sede degli incontri.</p></div>
+      </div>
+    </section>
+
+    <!-- CHI SEGUE IL PROGETTO: da dati/insegnanti.json (sezione "musicabili") -->
+    <section class="sezione">
+      <h2>Chi segue il progetto</h2>
+      <div class="griglia" id="insegnanti" data-sezione="musicabili"></div>
+    </section>
+
+    <section class="sezione sfondo-chiaro">
+      <h2>Foto</h2>
+      <div id="foto-sezione" data-sezione="musicabili"></div>
+    </section>
+
+    <section class="sezione">
+      <h2>Progetti collegati</h2>
+      <div class="griglia">
+        <div class="riquadro"><h3>In corso</h3><p>[Da inserire] Es. collaborazione con un centro diurno o una scuola del territorio.</p></div>
+        <div class="riquadro"><h3>In arrivo</h3><p>[Da inserire] Es. un concerto insieme alla Banda musicale, laboratori estivi.</p></div>
+        <div class="riquadro"><h3>Vuoi sostenerci?</h3><p>[Testo provvisorio] Il progetto vive anche grazie a donazioni e volontari.</p></div>
+      </div>
+      <p class="centrato"><a href="contatti.html" class="bottone">Chiedi informazioni</a></p>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

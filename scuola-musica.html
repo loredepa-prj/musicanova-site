@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scuola di musica · MusiCanova Possagno</title>
+  <meta name="description" content="I corsi della scuola di musica MusiCanova a Possagno e il modulo per prenotare una lezione di prova gratuita.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Scuola di musica</h1>
+      <p>Corsi di strumento per bambini, ragazzi e adulti.</p>
+    </section>
+
+    <section class="sezione">
+      <div class="due-colonne">
+        <div>
+          <h2>Imparare a suonare insieme</h2>
+          <p>[Testo provvisorio] La scuola prepara i musicisti di domani: si parte dalla teoria e dallo strumento, si suona nella Junior Band e, quando si è pronti, si entra nella Banda musicale.</p>
+          <p><strong>La prima lezione di prova è gratuita.</strong></p>
+          <a href="#prova" class="bottone">Prenota una lezione di prova</a>
+        </div>
+        <img src="img/foto/scuola-lezione.svg" alt="Una lezione alla scuola di musica">
+      </div>
+    </section>
+
+    <!-- I CORSI: si scrivono nel file dati/corsi.json.
+         Ogni corso apre la sua pagina (corso.html) con descrizione e insegnante. -->
+    <section class="sezione sfondo-chiaro">
+      <h2>I corsi</h2>
+      <div class="griglia" id="corsi"></div>
+      <p class="centrato"><a href="insegnanti.html" class="bottone">Conosci gli insegnanti</a></p>
+    </section>
+
+    <!-- MODULO LEZIONE DI PROVA: le richieste arrivano per email (vedi CHIAVE_MODULI in js/comune.js) -->
+    <section class="sezione modulo-centro" id="prova">
+      <h2>Prenota una lezione di prova gratuita</h2>
+      <p>Compila il modulo: ti ricontatteremo per fissare il giorno.</p>
+      <form class="modulo">
+        <input type="hidden" name="modulo" value="Lezione di prova">
+        <label>Nome e cognome dell'allievo
+          <input type="text" name="allievo" required>
+        </label>
+        <label>Età dell'allievo
+          <input type="number" name="eta" min="3" max="99" required>
+        </label>
+        <label class="intero">Nome del genitore (se l'allievo è minorenne)
+          <input type="text" name="genitore">
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Telefono
+          <input type="tel" name="telefono" required>
+        </label>
+        <label>Corso o strumento
+          <select name="corso" id="scelta-corso" required>
+            <option value="">Scegli…</option>
+          </select>
+        </label>
+        <label>Hai già suonato?
+          <select name="esperienza">
+            <option>No, mai</option>
+            <option>Sì, meno di un anno</option>
+            <option>Sì, da più di un anno</option>
+          </select>
+        </label>
+        <label class="intero">Giorni e orari in cui sei disponibile
+          <input type="text" name="disponibilita" placeholder="Es. martedì e giovedì dopo le 17">
+        </label>
+        <label class="intero">Note o domande
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <label class="intero consenso">
+          <input type="checkbox" name="privacy" value="sì" required>
+          Acconsento al trattamento dei dati per essere ricontattato.
+        </label>
+        <p class="intero modulo-avviso" hidden></p>
+        <div class="intero"><button type="submit" class="bottone">Invia la richiesta</button></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

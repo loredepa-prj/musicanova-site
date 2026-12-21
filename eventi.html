@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventi e calendario · MusiCanova Possagno</title>
+  <meta name="description" content="Calendario degli eventi della Banda musicale, Majorettes, Junior Band e dei progetti di MusiCanova Possagno.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Eventi e calendario</h1>
+      <p>Dove ci potete ascoltare e vedere. Ogni colore corrisponde a un gruppo o progetto.</p>
+    </section>
+
+    <!-- Tutti gli eventi si scrivono nel file dati/eventi.json.
+         I colori di ogni gruppo si cambiano in dati/sezioni.json -->
+    <section class="sezione sfondo-chiaro">
+      <div class="calendario" id="calendario"></div>
+    </section>
+
+    <section class="sezione">
+      <h2>Prossimi eventi</h2>
+      <div class="lista" id="eventi-futuri"></div>
+    </section>
+
+    <section class="sezione sfondo-chiaro">
+      <h2>Eventi recenti</h2>
+      <div class="lista" id="eventi-passati" data-quanti="6"></div>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

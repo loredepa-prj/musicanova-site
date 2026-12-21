@@ -1,14 +1,14 @@
 /* =========================================================
-   STILE DEL SITO MUSICA NOVA POSSAGNO
-   I colori principali sono qui sotto: cambiandoli qui
-   cambiano in tutto il sito.
+   STILE DEL SITO MUSICANOVA POSSAGNO
+   I colori ufficiali (rosso, blu e bianco) sono qui sotto:
+   cambiandoli qui cambiano in tutto il sito.
    ========================================================= */
 :root {
-  --rosso: #a8151c;       /* colore principale (header, titoli) */
-  --oro: #d4a017;         /* colore di accento (bottoni, dettagli) */
-  --chiaro: #f5f1e8;      /* sfondo delle sezioni alternate */
-  --testo: #2b2b2b;
+  --rosso: #b3121b;       /* header, date degli eventi, dettagli */
+  --blu: #1b3a73;         /* titoli, bottoni, footer */
   --bianco: #ffffff;
+  --chiaro: #eef2f8;      /* sfondo delle sezioni alternate */
+  --testo: #222222;
   --larghezza: 1100px;    /* larghezza massima dei contenuti */
 }
 
@@ -22,7 +22,7 @@ body {
 }
 
 img { max-width: 100%; display: block; }
-a { color: var(--rosso); }
+a { color: var(--blu); }
 
 /* ---------- HEADER ---------- */
 .header {
@@ -32,6 +32,7 @@ a { color: var(--rosso); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 64px;
   padding: 0.6rem 1.2rem;
   background: var(--rosso);
   color: var(--bianco);
@@ -46,43 +47,57 @@ a { color: var(--rosso); }
   font-weight: bold;
   line-height: 1.1;
 }
-.logo-immagine {
-  width: 48px;
-  height: 48px;
-}
-.logo small { font-weight: normal; opacity: 0.8; }
+.logo-immagine { width: 48px; height: 48px; }
+.logo small { font-weight: normal; opacity: 0.85; }
 
 /* ---------- MENU A TENDINA ---------- */
 .menu-bottone {
-  background: none;
-  border: 2px solid var(--oro);
-  color: var(--bianco);
-  padding: 0.4rem 0.9rem;
+  background: var(--bianco);
+  border: none;
+  color: var(--rosso);
+  font-weight: bold;
+  padding: 0.5rem 1rem;
   border-radius: 6px;
   font-size: 1rem;
   cursor: pointer;
 }
-.menu-bottone:hover { background: var(--oro); color: var(--rosso); }
+.menu-bottone:hover { background: var(--blu); color: var(--bianco); }
 
 .menu {
   display: none;            /* nascosto finché non si clicca "Menu" */
   position: absolute;
   top: 100%;
   right: 1.2rem;
-  min-width: 240px;
+  width: min(520px, calc(100vw - 2.4rem));
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 0.6rem 0;
   background: var(--bianco);
   border-radius: 0 0 8px 8px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
-.menu.aperto { display: block; }
-.menu ul { list-style: none; margin: 0; padding: 0.4rem 0; }
+.menu.aperto {
+  display: block;
+  columns: 2 200px;      /* due colonne se c'è spazio, una sul telefono */
+  column-gap: 0;
+}
+.menu > div { break-inside: avoid; }
+.menu ul { list-style: none; margin: 0 0 0.4rem; padding: 0; }
+.menu-gruppo {
+  margin: 0.4rem 1.2rem 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--rosso);
+  text-transform: uppercase;
+}
 .menu a {
   display: block;
-  padding: 0.6rem 1.2rem;
-  color: var(--rosso);
+  padding: 0.45rem 1.2rem;
+  color: var(--blu);
   text-decoration: none;
 }
 .menu a:hover { background: var(--chiaro); }
+.menu a.attiva { color: var(--rosso); font-weight: bold; border-left: 4px solid var(--rosso); }
 
 /* ---------- CAROSELLO (immagini che scorrono) ---------- */
 .carosello {
@@ -90,7 +105,7 @@ a { color: var(--rosso); }
   height: 60vh;
   min-height: 280px;
   overflow: hidden;
-  background: #000;
+  background: var(--blu);
 }
 .slide {
   position: absolute;
@@ -118,7 +133,7 @@ a { color: var(--rosso); }
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   font-size: 1.8rem;
   line-height: 1;
   cursor: pointer;
@@ -126,48 +141,81 @@ a { color: var(--rosso); }
 .carosello-freccia.sinistra { left: 1rem; }
 .carosello-freccia.destra { right: 1rem; }
 
-/* ---------- SEZIONI ---------- */
-.sezione {
+/* ---------- TESTATA delle pagine interne ---------- */
+.testata {
   padding: 3rem 1.2rem;
+  background: var(--blu);
+  color: var(--bianco);
+  text-align: center;
 }
+.testata h1 { color: var(--bianco); margin: 0; font-size: 2.2rem; }
+.testata p { margin: 0.5rem auto 0; max-width: 700px; opacity: 0.9; }
+
+/* ---------- SEZIONI ---------- */
+.sezione { padding: 3rem 1.2rem; }
 .sezione > * {
   max-width: var(--larghezza);
   margin-left: auto;
   margin-right: auto;
 }
 .sfondo-chiaro { background: var(--chiaro); }
-h1, h2 { color: var(--rosso); }
-h2 { text-align: center; margin-top: 0; }
+h1, h2, h3 { color: var(--blu); }
+h2 { margin-top: 0; }
+.sezione > h2 { text-align: center; }
 .centrato { text-align: center; }
 
 .presentazione { text-align: center; }
 .presentazione p { max-width: 700px; }
-.sottotitolo { font-size: 1.2rem; color: var(--oro); font-weight: bold; }
+.sottotitolo { font-size: 1.2rem; color: var(--rosso); font-weight: bold; }
 
 .bottone {
   display: inline-block;
   margin-top: 1rem;
   padding: 0.6rem 1.4rem;
-  background: var(--oro);
-  color: var(--rosso);
+  background: var(--blu);
+  color: var(--bianco);
   font-weight: bold;
   text-decoration: none;
+  border: none;
   border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
 }
-.bottone:hover { background: var(--rosso); color: var(--bianco); }
+.bottone:hover { background: var(--rosso); }
+
+.avviso { color: #666; font-style: italic; }
 
 /* Griglia che si adatta da sola a telefono e computer */
 .griglia {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.2rem;
 }
+.lista { display: grid; gap: 1rem; max-width: 800px; }
+
+/* Riquadro bianco generico */
+.riquadro {
+  padding: 1.5rem;
+  background: var(--bianco);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.riquadro h3 { margin-top: 0; }
+
+/* Due colonne: testo + immagine (su telefono vanno una sotto l'altra) */
+.due-colonne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+.due-colonne img { border-radius: 8px; }
 
 /* ---------- EVENTI ---------- */
 .evento {
   display: flex;
   gap: 1rem;
-  align-items: center;
+  align-items: flex-start;
   padding: 1rem;
   background: var(--bianco);
   border-radius: 8px;
@@ -175,21 +223,24 @@ h2 { text-align: center; margin-top: 0; }
 }
 .evento h3 { margin: 0; }
 .evento p { margin: 0.2rem 0 0; }
+.evento-dove { font-weight: bold; color: #555; }
+.evento { border-left: 6px solid var(--colore, var(--rosso)); }
 .evento-data {
-  min-width: 64px;
+  min-width: 70px;
   padding: 0.4rem;
   text-align: center;
-  background: var(--rosso);
+  background: var(--colore, var(--rosso));
   color: var(--bianco);
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
 }
 .evento-data span { display: block; font-size: 1.6rem; font-weight: bold; }
 
 /* ---------- NEWS ---------- */
 .news {
   padding: 1rem 1.2rem;
-  border-left: 4px solid var(--oro);
+  border-left: 4px solid var(--rosso);
   background: var(--bianco);
 }
 .news h3 { margin: 0.2rem 0; }
@@ -201,6 +252,7 @@ h2 { text-align: center; margin-top: 0; }
   padding: 1.5rem;
   background: var(--bianco);
   border-radius: 8px;
+  border-top: 4px solid var(--rosso);
   text-align: center;
   text-decoration: none;
   color: var(--testo);
@@ -212,16 +264,99 @@ h2 { text-align: center; margin-top: 0; }
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 .scheda-icona { font-size: 2.4rem; }
-.scheda h3 { color: var(--rosso); margin: 0.4rem 0; }
+.scheda h3 { margin: 0.4rem 0; }
+
+/* ---------- INSEGNANTI ---------- */
+.insegnante { text-align: center; }
+.insegnante-foto {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  background: var(--chiaro);
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  color: var(--blu);
+  overflow: hidden;
+}
+.insegnante h3 { margin: 0; }
+.insegnante-ruolo { margin: 0.2rem 0 0.6rem; color: var(--rosso); font-weight: bold; }
+
+/* ---------- MODULI ---------- */
+.modulo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1rem;
+  max-width: 760px;
+  padding: 1.5rem;
+  background: var(--bianco);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.modulo label { display: grid; gap: 0.3rem; font-weight: bold; color: var(--blu); }
+.modulo .intero { grid-column: 1 / -1; }
+.modulo input,
+.modulo select,
+.modulo textarea {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid #b9c3d3;
+  border-radius: 6px;
+}
+.modulo .consenso { display: flex; gap: 0.5rem; align-items: flex-start; font-weight: normal; color: var(--testo); }
+.modulo-avviso {
+  padding: 0.8rem;
+  background: #e8f4ea;
+  border-radius: 6px;
+  color: #1d5e2a;
+}
+
+/* ---------- FOTOGALLERY ---------- */
+.album { margin-bottom: 2.5rem; }
+.album h2 { margin-bottom: 0; }
+.album-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.galleria-foto {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+.galleria-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+
+.foto-grande {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.85);
+  cursor: zoom-out;
+}
+.foto-grande[hidden] { display: none; }
+.foto-grande figure { margin: 0; width: min(100%, 1000px); }
+.foto-grande img { width: 100%; max-height: 85vh; object-fit: contain; }
+.foto-grande p { color: var(--bianco); text-align: center; }
+
+/* ---------- MAPPA ---------- */
+.mappa { width: 100%; height: 380px; border: 0; border-radius: 8px; }
 
 /* ---------- FOOTER ---------- */
 .footer {
-  background: var(--rosso);
+  display: block;
+  background: var(--blu);
   color: var(--bianco);
   padding: 2.5rem 1.2rem 1rem;
+  border-top: 6px solid var(--rosso);
 }
-.footer a { color: var(--oro); }
-.footer h3 { color: var(--oro); margin-top: 0; }
+.footer a { color: var(--bianco); }
+.footer h3 { color: var(--bianco); margin-top: 0; }
 .footer-colonne {
   max-width: var(--larghezza);
   margin: 0 auto;
@@ -233,5 +368,168 @@ h2 { text-align: center; margin-top: 0; }
   text-align: center;
   margin: 2rem 0 0;
   font-size: 0.85rem;
-  opacity: 0.7;
+  opacity: 0.75;
 }
+
+/* ---------- ETICHETTE COLORATE DELLE SEZIONI ---------- */
+/* I colori di ogni sezione si cambiano in dati/sezioni.json */
+.etichetta {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.link { color: var(--rosso); font-weight: bold; }
+.spazio-sopra { margin-top: 2.5rem; }
+.corso-eta { color: var(--rosso); font-weight: bold; margin: 0; }
+
+/* ---------- CALENDARIO ---------- */
+.calendario { max-width: 900px; }
+.cal-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.cal-testa h3 { margin: 0; text-transform: capitalize; font-size: 1.4rem; }
+.cal-freccia {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blu);
+  color: var(--bianco);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.cal-griglia {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-nome { text-align: center; font-weight: bold; color: var(--blu); font-size: 0.85rem; }
+.cal-giorno {
+  min-height: 90px;
+  padding: 0.3rem;
+  background: var(--bianco);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cal-giorno.vuoto { background: transparent; }
+.cal-giorno.oggi { outline: 3px solid var(--rosso); }
+.cal-numero { display: block; font-size: 0.85rem; color: #666; }
+.cal-evento {
+  display: block;
+  margin-top: 2px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+.legenda-voce {
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--colore);
+  border-radius: 999px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-weight: bold;
+  cursor: pointer;
+}
+.legenda-voce.spenta { background: var(--bianco); color: var(--colore); opacity: 0.6; }
+
+/* Sul telefono il calendario mostra solo un pallino colorato */
+@media (max-width: 600px) {
+  .cal-giorno { min-height: 54px; }
+  .cal-evento { height: 8px; padding: 0; font-size: 0; border-radius: 4px; }
+}
+
+/* ---------- NEWS IN STILE GIORNALE ---------- */
+.giornale-apertura {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 3px double var(--blu);
+}
+.giornale-apertura img { width: 100%; border-radius: 6px; }
+.giornale-apertura h3 { font-size: 2rem; line-height: 1.15; margin: 0.3rem 0 0.8rem; font-family: Georgia, "Times New Roman", serif; }
+.giornale-colonne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.giornale-articolo {
+  padding-top: 1rem;
+  border-top: 1px solid #ccd3df;
+}
+.giornale-articolo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 0.6rem; }
+.giornale-articolo h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; margin: 0.3rem 0; }
+
+/* ---------- FILTRI (anni della fotogallery) ---------- */
+.filtri { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filtro {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--blu);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--blu);
+  font-weight: bold;
+  cursor: pointer;
+}
+.filtro.attivo { background: var(--blu); color: var(--bianco); }
+.anno { text-align: left; border-bottom: 3px solid var(--rosso); padding-bottom: 0.3rem; }
+.album h3 { margin-bottom: 0; }
+
+/* ---------- INSEGNANTI (scheda breve e palmares) ---------- */
+.insegnante-foto img { width: 100%; height: 100%; object-fit: cover; }
+.insegnante h4 { margin: 1rem 0 0.3rem; color: var(--rosso); }
+.palmares { text-align: left; margin: 0; padding-left: 1.2rem; }
+.insegnante-breve {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--testo);
+}
+.insegnante-breve .insegnante-foto { flex: none; width: 90px; height: 90px; margin: 0; }
+.insegnante-breve h3 { margin: 0; }
+
+/* ---------- DOMANDE FREQUENTI ---------- */
+.faq { max-width: 800px; }
+.faq details {
+  margin-bottom: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: var(--bianco);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.faq summary { font-weight: bold; color: var(--blu); cursor: pointer; }
+.faq details p { margin: 0.6rem 0 0; }
+
+/* Testo centrato con larghezza comoda da leggere */
+.testo { max-width: 800px; }
+.modulo-centro { text-align: center; }
+.modulo-centro .modulo { text-align: left; }
+.modulo-centro > p { text-align: center; }
+
+/* Insegnanti di un gruppo: schede centrate, anche se è una sola */
+#insegnanti[data-sezione] { display: flex; flex-wrap: wrap; justify-content: center; }
+#insegnanti[data-sezione] > * { flex: 0 1 420px; }

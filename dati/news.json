@@ -1,0 +1,35 @@
+[
+  {
+    "data": "2026-12-15",
+    "sezione": "scuola",
+    "titolo": "Aperte le iscrizioni ai corsi 2027",
+    "foto": "img/foto/scuola-lezione.svg",
+    "testo": "Dal mese di gennaio ripartono i corsi di strumento, di propedeutica e di majorettes. Chi vuole può prenotare una lezione di prova gratuita direttamente dal sito, nella pagina della scuola di musica."
+  },
+  {
+    "data": "2026-12-10",
+    "sezione": "banda",
+    "titolo": "Grazie per il concerto di Natale",
+    "foto": "img/foto/banda-concerto.svg",
+    "testo": "Teatro pieno per il concerto di Natale: un grazie a tutti quelli che sono venuti ad ascoltarci e alla Junior Band che ha aperto la serata."
+  },
+  {
+    "data": "2026-11-10",
+    "sezione": "associazione",
+    "titolo": "Nuovi strumenti per la banda",
+    "testo": "Grazie al contributo di soci e sponsor abbiamo acquistato nuovi strumenti per la Banda e per gli allievi della scuola."
+  },
+  {
+    "data": "2026-10-05",
+    "sezione": "musicabili",
+    "titolo": "Ripartito il progetto MusicAbili",
+    "testo": "Sono ripresi gli incontri settimanali di musicoterapia del progetto MusicAbili, con un nuovo gruppo del sabato mattina."
+  },
+  {
+    "data": "2026-09-20",
+    "sezione": "majorettes",
+    "titolo": "Le Majorettes al raduno provinciale",
+    "foto": "img/foto/majorettes-sfilata.svg",
+    "testo": "Grande soddisfazione per il gruppo Majorettes, che ha partecipato al raduno provinciale con una nuova coreografia."
+  }
+]
