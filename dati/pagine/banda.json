@@ -1,0 +1,19 @@
+{
+  "sottotitolo": "Il cuore dell'associazione: concerti, sfilate e servizi per il paese.",
+  "descrizione": "[Testo provvisorio] La Banda musicale è il gruppo storico dell'associazione: riunisce musicisti di tutte le età, dai ragazzi appena usciti dalla scuola di musica ai veterani.\n\n[Testo provvisorio] Ogni anno suoniamo in concerti, feste di paese, processioni e cerimonie civili, e partecipiamo a raduni e concorsi bandistici.",
+  "foto": "img/foto/banda-concerto.svg",
+  "riquadri": [
+    {
+      "titolo": "Chi suona",
+      "testo": "[Testo provvisorio] Circa 40 musicisti: legni, ottoni e percussioni."
+    },
+    {
+      "titolo": "Quando proviamo",
+      "testo": "[Da inserire] Giorno, orario e sede delle prove."
+    },
+    {
+      "titolo": "Vuoi entrare?",
+      "testo": "[Testo provvisorio] Se suoni già uno strumento, vieni a trovarci a una prova!"
+    }
+  ]
+}

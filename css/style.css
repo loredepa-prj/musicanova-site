@@ -356,6 +356,7 @@ h2 { margin-top: 0; }
   border-top: 6px solid var(--rosso);
 }
 .footer a { color: var(--bianco); }
+.footer .social a { display: block; } /* un social per riga */
 .footer h3 { color: var(--bianco); margin-top: 0; }
 .footer-colonne {
   max-width: var(--larghezza);

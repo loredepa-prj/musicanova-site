@@ -12,21 +12,22 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="scuola-musica">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/scuola-musica.json -->
     <section class="testata">
       <h1>Scuola di musica</h1>
-      <p>Corsi di strumento per bambini, ragazzi e adulti.</p>
+      <p data-testo="sottotitolo"></p>
     </section>
 
     <section class="sezione">
       <div class="due-colonne">
         <div>
           <h2>Imparare a suonare insieme</h2>
-          <p>[Testo provvisorio] La scuola prepara i musicisti di domani: si parte dalla teoria e dallo strumento, si suona nella Junior Band e, quando si è pronti, si entra nella Banda musicale.</p>
+          <div data-paragrafi="descrizione"></div>
           <p><strong>La prima lezione di prova è gratuita.</strong></p>
           <a href="#prova" class="bottone">Prenota una lezione di prova</a>
         </div>
-        <img src="img/foto/scuola-lezione.svg" alt="Una lezione alla scuola di musica">
+        <img data-foto="foto" alt="Una lezione alla scuola di musica">
       </div>
     </section>
 

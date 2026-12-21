@@ -12,10 +12,11 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="majorettes">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/majorettes.json -->
     <section class="testata">
       <h1>Majorettes</h1>
-      <p>Coreografie, sfilate e tanta energia.</p>
+      <p data-testo="sottotitolo"></p>
     </section>
 
     <!-- DESCRIZIONE DEL GRUPPO -->
@@ -23,10 +24,9 @@
       <div class="due-colonne">
         <div>
           <h2>Chi siamo</h2>
-          <p>[Testo provvisorio] Il gruppo Majorettes accompagna la Banda musicale nelle sfilate e nelle feste con coreografie e uso del bastone.</p>
-          <p>[Testo provvisorio] Ci alleniamo durante tutto l'anno e partecipiamo a raduni provinciali e regionali.</p>
+          <div data-paragrafi="descrizione"></div>
         </div>
-        <img src="img/foto/majorettes-sfilata.svg" alt="Majorettes">
+        <img data-foto="foto" alt="Majorettes">
       </div>
     </section>
 
@@ -36,14 +36,10 @@
       <div class="griglia" id="insegnanti" data-sezione="majorettes"></div>
     </section>
 
-    <!-- I MEMBRI: testi da completare -->
+    <!-- I RIQUADRI: si scrivono nel file dati/pagine (campo "riquadri") -->
     <section class="sezione">
       <h2>Il gruppo</h2>
-      <div class="griglia">
-        <div class="riquadro"><h3>Chi siamo</h3><p>[Testo provvisorio] Ragazze e ragazzi dai 6 anni in su, divisi per età.</p></div>
-        <div class="riquadro"><h3>Allenamenti</h3><p>[Da inserire] Giorno, orario e palestra.</p></div>
-        <div class="riquadro"><h3>Vuoi provare?</h3><p>[Testo provvisorio] La prima prova è gratuita, non serve esperienza.</p></div>
-      </div>
+      <div class="griglia" data-riquadri="riquadri"></div>
     </section>
 
     <!-- PROSSIMI EVENTI DEL GRUPPO: da dati/eventi.json (quelli con "sezione": "majorettes") -->

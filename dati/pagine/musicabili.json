@@ -1,0 +1,41 @@
+{
+  "sottotitolo": "La musica come strumento per stare bene insieme.",
+  "descrizione": "[Testo provvisorio] MusicAbili è il progetto di musicoterapia dell'associazione dedicato a persone con disabilità. Attraverso il suono, il ritmo e il canto si lavora sulla comunicazione, sulla relazione e sul benessere.\n\n[Testo provvisorio] Qui si può raccontare come è nato il progetto, con chi collaboriamo e quali risultati abbiamo visto.",
+  "foto": "img/foto/banda-concerto.svg",
+  "riquadri": [
+    {
+      "titolo": "🥁 Ritmo e movimento",
+      "testo": "[Testo provvisorio] Percussioni e giochi ritmici per esprimersi e coordinarsi."
+    },
+    {
+      "titolo": "🎤 Voce e canto",
+      "testo": "[Testo provvisorio] Canzoni e vocalità per comunicare emozioni."
+    },
+    {
+      "titolo": "🤝 Suonare insieme",
+      "testo": "[Testo provvisorio] Piccoli momenti di musica d'insieme, anche con i musicisti della Banda."
+    },
+    {
+      "titolo": "👥 A chi è rivolto",
+      "testo": "[Da inserire] Età, tipo di percorso, gruppi o incontri individuali."
+    },
+    {
+      "titolo": "📅 Quando e dove",
+      "testo": "[Da inserire] Giorno, orario e sede degli incontri."
+    }
+  ],
+  "progetti": [
+    {
+      "titolo": "In corso",
+      "testo": "[Da inserire] Es. collaborazione con un centro diurno o una scuola del territorio."
+    },
+    {
+      "titolo": "In arrivo",
+      "testo": "[Da inserire] Es. un concerto insieme alla Banda musicale, laboratori estivi."
+    },
+    {
+      "titolo": "Vuoi sostenerci?",
+      "testo": "[Testo provvisorio] Il progetto vive anche grazie a donazioni e volontari."
+    }
+  ]
+}
