@@ -4,7 +4,7 @@
    cambiano in tutto il sito.
    ========================================================= */
 :root {
-  --blu: #1f3a5f;         /* colore principale (header, titoli) */
+  --rosso: #a8151c;       /* colore principale (header, titoli) */
   --oro: #d4a017;         /* colore di accento (bottoni, dettagli) */
   --chiaro: #f5f1e8;      /* sfondo delle sezioni alternate */
   --testo: #2b2b2b;
@@ -22,7 +22,7 @@ body {
 }
 
 img { max-width: 100%; display: block; }
-a { color: var(--blu); }
+a { color: var(--rosso); }
 
 /* ---------- HEADER ---------- */
 .header {
@@ -33,7 +33,7 @@ a { color: var(--blu); }
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 1.2rem;
-  background: var(--blu);
+  background: var(--rosso);
   color: var(--bianco);
 }
 
@@ -46,15 +46,9 @@ a { color: var(--blu); }
   font-weight: bold;
   line-height: 1.1;
 }
-.logo-segno {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--oro);
-  color: var(--blu);
-  font-size: 1.5rem;
+.logo-immagine {
+  width: 48px;
+  height: 48px;
 }
 .logo small { font-weight: normal; opacity: 0.8; }
 
@@ -68,7 +62,7 @@ a { color: var(--blu); }
   font-size: 1rem;
   cursor: pointer;
 }
-.menu-bottone:hover { background: var(--oro); color: var(--blu); }
+.menu-bottone:hover { background: var(--oro); color: var(--rosso); }
 
 .menu {
   display: none;            /* nascosto finché non si clicca "Menu" */
@@ -85,7 +79,7 @@ a { color: var(--blu); }
 .menu a {
   display: block;
   padding: 0.6rem 1.2rem;
-  color: var(--blu);
+  color: var(--rosso);
   text-decoration: none;
 }
 .menu a:hover { background: var(--chiaro); }
@@ -142,7 +136,7 @@ a { color: var(--blu); }
   margin-right: auto;
 }
 .sfondo-chiaro { background: var(--chiaro); }
-h1, h2 { color: var(--blu); }
+h1, h2 { color: var(--rosso); }
 h2 { text-align: center; margin-top: 0; }
 .centrato { text-align: center; }
 
@@ -155,12 +149,12 @@ h2 { text-align: center; margin-top: 0; }
   margin-top: 1rem;
   padding: 0.6rem 1.4rem;
   background: var(--oro);
-  color: var(--blu);
+  color: var(--rosso);
   font-weight: bold;
   text-decoration: none;
   border-radius: 6px;
 }
-.bottone:hover { background: var(--blu); color: var(--bianco); }
+.bottone:hover { background: var(--rosso); color: var(--bianco); }
 
 /* Griglia che si adatta da sola a telefono e computer */
 .griglia {
@@ -185,7 +179,7 @@ h2 { text-align: center; margin-top: 0; }
   min-width: 64px;
   padding: 0.4rem;
   text-align: center;
-  background: var(--blu);
+  background: var(--rosso);
   color: var(--bianco);
   border-radius: 6px;
   font-size: 0.85rem;
@@ -218,11 +212,11 @@ h2 { text-align: center; margin-top: 0; }
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 .scheda-icona { font-size: 2.4rem; }
-.scheda h3 { color: var(--blu); margin: 0.4rem 0; }
+.scheda h3 { color: var(--rosso); margin: 0.4rem 0; }
 
 /* ---------- FOOTER ---------- */
 .footer {
-  background: var(--blu);
+  background: var(--rosso);
   color: var(--bianco);
   padding: 2.5rem 1.2rem 1rem;
 }

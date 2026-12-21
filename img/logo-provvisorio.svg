@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- Logo provvisorio: cerchio bianco con bordo nero e lettere MC bianche con contorno nero -->
+  <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+  <text x="50" y="64" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold"
+        fill="#ffffff" stroke="#000000" stroke-width="2.5" paint-order="stroke" text-anchor="middle">MC</text>
+</svg>
