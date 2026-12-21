@@ -38,6 +38,12 @@ su GitHub e il sito si aggiorna da solo in un paio di minuti. Le foto caricate d
 Se si aggiunge un nuovo campo a un file dati, va aggiunto anche in `.pages.yml`,
 altrimenti il pannello, salvando, lo cancella.
 
+### Foto compresse in automatico
+Ogni volta che arrivano foto nuove in `img/`, GitHub le rimpicciolisce (lato massimo 1600 pixel), le comprime
+e toglie i dati nascosti come la posizione GPS. Il nome del file resta uguale. Lo fa l'automatismo
+`.github/workflows/comprimi-foto.yml` con lo script `strumenti/comprimi_foto.py` (dimensione e qualità sono in cima allo script).
+Si può anche lanciare a mano su tutte le foto: su GitHub, scheda **Actions** → **Comprimi foto** → **Run workflow**.
+
 ### Come funzionano i testi delle pagine
 Nell'HTML il `<main>` dice da quale file prendere i testi (`<main data-pagina="banda">` → `dati/pagine/banda.json`)
 e gli elementi vuoti dicono quale testo mettere: `data-testo="sottotitolo"`, `data-paragrafi="descrizione"`
