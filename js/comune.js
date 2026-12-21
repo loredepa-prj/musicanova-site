@@ -104,7 +104,7 @@ if (footer) {
         </p>
       </div>
     </div>
-    <p class="footer-fondo"><img data-logo alt="" class="footer-logo">© ${new Date().getFullYear()} Associazione MusiCanova Possagno</p>
+    <p class="footer-fondo"><img data-logo alt="" class="footer-logo">© ${new Date().getFullYear()} Associazione di Promozione Sociale MusiCanova Possagno</p>
   `;
 }
 
