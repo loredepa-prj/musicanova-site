@@ -59,18 +59,49 @@
         <label>Telefono
           <input type="tel" name="telefono" required>
         </label>
-        <label>Corso o strumento
-          <select name="corso" id="scelta-corso" required>
-            <option value="">Scegli…</option>
-          </select>
-        </label>
-        <label>Hai già suonato?
-          <select name="esperienza">
-            <option>No, mai</option>
-            <option>Sì, meno di un anno</option>
-            <option>Sì, da più di un anno</option>
-          </select>
-        </label>
+        <!-- SCELTA: a seconda di cosa si sceglie qui compaiono domande diverse
+             (vedi data-mostra-se più sotto) -->
+        <fieldset class="intero scelta-prova">
+          <legend>Per cosa vuoi fare la prova?</legend>
+          <label><input type="radio" name="attivita" value="Scuola di musica" checked> Scuola di musica</label>
+          <label><input type="radio" name="attivita" value="Majorettes"> Majorettes</label>
+        </fieldset>
+
+        <!-- Domande solo per la SCUOLA DI MUSICA -->
+        <div class="intero domande" data-mostra-se="attivita=Scuola di musica">
+          <label>Corso o strumento
+            <select name="corso" id="scelta-corso" required>
+              <option value="">Scegli…</option>
+            </select>
+          </label>
+          <label>Hai già suonato uno strumento?
+            <select name="esperienza_musica">
+              <option>No, mai</option>
+              <option>Sì, meno di un anno</option>
+              <option>Sì, da più di un anno</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Domande solo per le MAJORETTES -->
+        <div class="intero domande" data-mostra-se="attivita=Majorettes" hidden>
+          <label>Hai già fatto majorette?
+            <select name="esperienza_majorette">
+              <option>No, mai</option>
+              <option>Sì, meno di un anno</option>
+              <option>Sì, da più di un anno</option>
+            </select>
+          </label>
+          <label>Fai o hai fatto danza o ginnastica?
+            <select name="danza_ginnastica">
+              <option>No</option>
+              <option>Sì, danza</option>
+              <option>Sì, ginnastica</option>
+              <option>Sì, altro sport</option>
+            </select>
+          </label>
+        </div>
+
         <label class="intero">Giorni e orari in cui sei disponibile
           <input type="text" name="disponibilita" placeholder="Es. martedì e giovedì dopo le 17">
         </label>
