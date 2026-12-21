@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contatti · MusiCanova Possagno</title>
-  <meta name="description" content="Contatti, indirizzo e mappa dell'associazione MusiCanova Possagno.">
+  <meta name="description" content="Contatti, modulo per domande, indirizzo e mappa dell'associazione MusiCanova Possagno.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
   <main>
     <section class="testata">
       <h1>Contatti</h1>
-      <p>Scrivici per informazioni su corsi, eventi e servizi della Banda.</p>
+      <p>Per informazioni su corsi, eventi, servizi della Banda o qualsiasi altra cosa.</p>
     </section>
 
     <section class="sezione">
@@ -26,21 +26,35 @@
       </div>
     </section>
 
-    <!-- MODULO CONTATTI (non ancora collegato: vedi js/comune.js) -->
-    <section class="sezione sfondo-chiaro">
-      <h2>Scrivici</h2>
-      <form class="modulo da-collegare">
+    <!-- MODULO: le richieste arrivano per email (vedi CHIAVE_MODULI in js/comune.js) -->
+    <section class="sezione sfondo-chiaro modulo-centro">
+      <h2>Hai una domanda?</h2>
+      <p>Scrivici e ti risponderà la persona giusta.</p>
+      <form class="modulo">
+        <input type="hidden" name="modulo" value="Domanda dal sito">
         <label>Nome e cognome
           <input type="text" name="nome" required>
         </label>
         <label>Email
           <input type="email" name="email" required>
         </label>
+        <label class="intero">Argomento
+          <select name="argomento" required>
+            <option>Informazioni generali</option>
+            <option>Banda musicale (concerti e servizi)</option>
+            <option>Majorettes</option>
+            <option>Junior Band</option>
+            <option>Scuola di musica</option>
+            <option>MusicAbili</option>
+            <option>Yoga e Musica</option>
+            <option>Diventare socio o volontario</option>
+          </select>
+        </label>
         <label class="intero">Messaggio
           <textarea name="messaggio" rows="5" required></textarea>
         </label>
         <label class="intero consenso">
-          <input type="checkbox" name="privacy" required>
+          <input type="checkbox" name="privacy" value="sì" required>
           Acconsento al trattamento dei dati per essere ricontattato.
         </label>
         <p class="intero modulo-avviso" hidden></p>

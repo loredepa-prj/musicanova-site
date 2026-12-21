@@ -1,23 +1,19 @@
 // =========================================================
-// PARTI COMUNI A TUTTE LE PAGINE: header con menu e footer
+// PARTI COMUNI A TUTTE LE PAGINE: header con menu, footer e moduli
 // Header e footer sono scritti UNA SOLA VOLTA qui, e compaiono
 // in ogni pagina che ha <header id="header"> e <footer id="footer">.
 // =========================================================
 
 // ---------- VOCI DEL MENU ----------
-// Per aggiungere, togliere o spostare una pagina nel menu basta
-// modificare questa lista: [ "testo del menu", "nome del file" ]
+// Il menu è diviso in gruppi. Per aggiungere, togliere o spostare
+// una pagina basta modificare questa lista: [ "testo del menu", "nome del file" ]
 const MENU = [
-  ["Home", "index.html"],
-  ["Chi siamo", "associazione.html"],
-  ["Eventi e news", "eventi.html"],
-  ["Majorettes", "majorettes.html"],
-  ["Scuola di musica", "scuola-musica.html"],
-  ["Insegnanti", "insegnanti.html"],
-  ["MusicAbili", "musicabili.html"],
-  ["Yoga e Musica", "yoga-musica.html"],
-  ["Fotogallery", "galleria.html"],
-  ["Contatti", "contatti.html"],
+  { gruppo: "", voci: [["Home", "index.html"], ["Chi siamo", "associazione.html"]] },
+  { gruppo: "I gruppi", voci: [["Banda musicale", "banda.html"], ["Majorettes", "majorettes.html"], ["Junior Band", "junior-band.html"]] },
+  { gruppo: "Scuola di musica", voci: [["Corsi e lezione di prova", "scuola-musica.html"], ["Insegnanti", "insegnanti.html"]] },
+  { gruppo: "Progetti", voci: [["MusicAbili", "musicabili.html"], ["Yoga e Musica", "yoga-musica.html"]] },
+  { gruppo: "Notizie", voci: [["Eventi e calendario", "eventi.html"], ["News", "news.html"], ["Fotogallery", "galleria.html"]] },
+  { gruppo: "", voci: [["Contatti", "contatti.html"]] },
 ];
 
 // ---------- CONTATTI (usati nel footer) ----------
@@ -30,16 +26,29 @@ const CONTATTI = {
   instagram: "#",
 };
 
+// ---------- INVIO DEI MODULI ----------
+// I moduli (lezione di prova, domande, contatti) vengono inviati per email
+// con il servizio gratuito Web3Forms (https://web3forms.com).
+// Per attivarli: crea la chiave gratuita su web3forms.com con l'email
+// dell'associazione e incollala qui tra le virgolette.
+// Finché resta vuota, i moduli funzionano solo "per prova" e non inviano nulla.
+const CHIAVE_MODULI = "";
+
 // ---------- HEADER ----------
 const header = document.getElementById("header");
 if (header) {
   // Capisce in che pagina siamo, per evidenziarla nel menu
   const paginaAttuale = location.pathname.split("/").pop() || "index.html";
 
-  let vociMenu = "";
-  for (const [testo, file] of MENU) {
-    const attiva = file === paginaAttuale ? ' class="attiva"' : "";
-    vociMenu += `<li><a href="${file}"${attiva}>${testo}</a></li>`;
+  let gruppiMenu = "";
+  for (const { gruppo, voci } of MENU) {
+    let link = "";
+    for (const [testo, file] of voci) {
+      const attiva = file === paginaAttuale ? ' class="attiva"' : "";
+      link += `<li><a href="${file}"${attiva}>${testo}</a></li>`;
+    }
+    const titolo = gruppo ? `<p class="menu-gruppo">${gruppo}</p>` : "";
+    gruppiMenu += `<div>${titolo}<ul>${link}</ul></div>`;
   }
 
   header.className = "header";
@@ -51,9 +60,7 @@ if (header) {
     <button class="menu-bottone" id="menu-bottone" aria-expanded="false" aria-controls="menu">
       Menu <span aria-hidden="true">☰</span>
     </button>
-    <nav class="menu" id="menu">
-      <ul>${vociMenu}</ul>
-    </nav>
+    <nav class="menu" id="menu">${gruppiMenu}</nav>
   `;
 
   // Apre e chiude il menu a tendina
@@ -102,18 +109,42 @@ if (footer) {
   `;
 }
 
-// ---------- MODULI (lezione di prova, contatti) ----------
-// I moduli non sono ancora collegati a un servizio di invio.
-// Quando sceglieremo il servizio (es. Formspree o Google Moduli) basterà
-// mettere l'indirizzo nell'attributo action="..." del <form> e togliere
-// la classe "da-collegare".
-for (const modulo of document.querySelectorAll("form.da-collegare")) {
-  modulo.addEventListener("submit", function (evento) {
+// ---------- MODULI ----------
+// Ogni <form class="modulo"> ha un campo nascosto "modulo" che dice di che
+// richiesta si tratta (es. "Lezione di prova"): finisce nell'oggetto dell'email.
+for (const modulo of document.querySelectorAll("form.modulo")) {
+  modulo.addEventListener("submit", async function (evento) {
     evento.preventDefault();
     const avviso = modulo.querySelector(".modulo-avviso");
-    avviso.textContent =
-      "Grazie! (Anteprima: il modulo non è ancora collegato, quindi la richiesta non è stata inviata.)";
+    const bottone = modulo.querySelector("button[type=submit]");
     avviso.hidden = false;
-    modulo.reset();
+
+    if (!CHIAVE_MODULI) {
+      avviso.textContent =
+        "Grazie! (Anteprima: il modulo non è ancora collegato, quindi la richiesta non è stata inviata.)";
+      modulo.reset();
+      return;
+    }
+
+    const dati = Object.fromEntries(new FormData(modulo));
+    dati.access_key = CHIAVE_MODULI;
+    dati.subject = "Sito MusiCanova: " + (dati.modulo || "nuovo messaggio");
+    dati.from_name = "Sito MusiCanova";
+
+    bottone.disabled = true;
+    avviso.textContent = "Invio in corso…";
+    try {
+      const risposta = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(dati),
+      });
+      if (!risposta.ok) throw new Error();
+      avviso.textContent = "Grazie! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.";
+      modulo.reset();
+    } catch (errore) {
+      avviso.textContent = "Ops, l'invio non è riuscito. Riprova più tardi o scrivici via email.";
+    }
+    bottone.disabled = false;
   });
 }

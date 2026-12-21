@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eventi e news · MusiCanova Possagno</title>
-  <meta name="description" content="Prossimi eventi, eventi passati e news dell'associazione MusiCanova Possagno.">
+  <title>Eventi e calendario · MusiCanova Possagno</title>
+  <meta name="description" content="Calendario degli eventi della Banda musicale, Majorettes, Junior Band e dei progetti di MusiCanova Possagno.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,25 +14,24 @@
 
   <main>
     <section class="testata">
-      <h1>Eventi e news</h1>
-      <p>Dove ci potete ascoltare e cosa succede in associazione.</p>
+      <h1>Eventi e calendario</h1>
+      <p>Dove ci potete ascoltare e vedere. Ogni colore corrisponde a un gruppo o progetto.</p>
     </section>
 
-    <!-- Gli eventi si scrivono nel file dati/eventi.json -->
+    <!-- Tutti gli eventi si scrivono nel file dati/eventi.json.
+         I colori di ogni gruppo si cambiano in dati/sezioni.json -->
+    <section class="sezione sfondo-chiaro">
+      <div class="calendario" id="calendario"></div>
+    </section>
+
     <section class="sezione">
       <h2>Prossimi eventi</h2>
       <div class="lista" id="eventi-futuri"></div>
     </section>
 
-    <!-- Le news si scrivono nel file dati/news.json -->
-    <section class="sezione sfondo-chiaro" id="tutte-le-news">
-      <h2>News</h2>
-      <div class="lista" id="news"></div>
-    </section>
-
-    <section class="sezione">
-      <h2>Eventi passati</h2>
-      <div class="lista" id="eventi-passati"></div>
+    <section class="sezione sfondo-chiaro">
+      <h2>Eventi recenti</h2>
+      <div class="lista" id="eventi-passati" data-quanti="6"></div>
     </section>
   </main>
 

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "propedeutica",
+    "nome": "Propedeutica musicale",
+    "icona": "🎵",
+    "eta": "Dai 4 ai 6 anni",
+    "breve": "Il primo incontro con la musica: ritmo, canto e gioco.",
+    "descrizione": "[Testo provvisorio] Un corso di gruppo in cui i bambini scoprono la musica giocando: ritmo, movimento, canto e i primi strumenti a percussione.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "img/foto/scuola-lezione.svg",
+    "insegnanti": ["insegnante-propedeutica"]
+  },
+  {
+    "id": "flauto",
+    "nome": "Flauto traverso",
+    "icona": "🎶",
+    "eta": "Dagli 8 anni",
+    "breve": "Lezioni individuali di flauto traverso.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali settimanali con un percorso pensato per entrare nella Junior Band e poi nella Banda musicale.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["insegnante-legni"]
+  },
+  {
+    "id": "clarinetto",
+    "nome": "Clarinetto",
+    "icona": "🎶",
+    "eta": "Dagli 8 anni",
+    "breve": "Lezioni individuali di clarinetto.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali settimanali di clarinetto, dalla prima nota fino al repertorio per banda.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["insegnante-legni"]
+  },
+  {
+    "id": "sassofono",
+    "nome": "Sassofono",
+    "icona": "🎷",
+    "eta": "Dai 9 anni",
+    "breve": "Lezioni individuali di sassofono.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali di sassofono contralto e tenore, con brani per banda e moderni.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["insegnante-legni"]
+  },
+  {
+    "id": "tromba",
+    "nome": "Tromba e flicorno",
+    "icona": "🎺",
+    "eta": "Dagli 8 anni",
+    "breve": "Lezioni individuali di tromba e flicorno.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali di tromba e flicorno con il maestro della Banda.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "img/foto/banda-concerto.svg",
+    "insegnanti": ["maestro-banda"]
+  },
+  {
+    "id": "ottoni-gravi",
+    "nome": "Trombone, euphonium e basso tuba",
+    "icona": "🎺",
+    "eta": "Dai 9 anni",
+    "breve": "Gli ottoni gravi, fondamentali in ogni banda.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali di trombone, euphonium e basso tuba.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["maestro-banda"]
+  },
+  {
+    "id": "percussioni",
+    "nome": "Batteria e percussioni",
+    "icona": "🥁",
+    "eta": "Dagli 8 anni",
+    "breve": "Batteria, rullante e percussioni da banda.",
+    "descrizione": "[Testo provvisorio] Lezioni individuali di batteria e percussioni: rullante, grancassa, piatti, xilofono e timpani.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["insegnante-percussioni"]
+  },
+  {
+    "id": "teoria",
+    "nome": "Teoria e solfeggio",
+    "icona": "🎼",
+    "eta": "Per tutti gli allievi",
+    "breve": "Lezioni di gruppo per imparare a leggere la musica.",
+    "descrizione": "[Testo provvisorio] Lezioni di gruppo divise per livello, comprese nel percorso di ogni allievo di strumento.",
+    "orari": "[Da inserire] Giorno e orario",
+    "foto": "",
+    "insegnanti": ["insegnante-propedeutica"]
+  }
+]

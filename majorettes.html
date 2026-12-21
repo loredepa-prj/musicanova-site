@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Majorettes · MusiCanova Possagno</title>
-  <meta name="description" content="Il gruppo Majorettes di MusiCanova Possagno: corsi, sfilate e come iscriversi.">
+  <meta name="description" content="Il gruppo Majorettes di MusiCanova Possagno: chi siamo, l'istruttrice, le ragazze, gli eventi e le foto.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -18,26 +18,46 @@
       <p>Coreografie, sfilate e tanta energia.</p>
     </section>
 
+    <!-- DESCRIZIONE DEL GRUPPO -->
     <section class="sezione">
       <div class="due-colonne">
-        <img src="img/foto/majorettes-sfilata.svg" alt="Le Majorettes in sfilata">
         <div>
-          <h2>Cos'è</h2>
+          <h2>Chi siamo</h2>
           <p>[Testo provvisorio] Il gruppo Majorettes accompagna la Banda musicale nelle sfilate e nelle feste con coreografie e uso del bastone.</p>
-          <h2>A chi è rivolto</h2>
-          <p>[Testo provvisorio] Bambine, bambini e ragazzi dai 6 anni in su. Non serve esperienza.</p>
+          <p>[Testo provvisorio] Ci alleniamo durante tutto l'anno e partecipiamo a raduni provinciali e regionali.</p>
         </div>
+        <img src="img/foto/majorettes-sfilata.svg" alt="Majorettes">
       </div>
     </section>
 
+    <!-- CHI GUIDA IL GRUPPO: si prende da dati/insegnanti.json (quelli con "majorettes" nelle sezioni) -->
     <section class="sezione sfondo-chiaro">
-      <h2>Quando e dove</h2>
+      <h2>L'istruttrice</h2>
+      <div class="griglia" id="insegnanti" data-sezione="majorettes"></div>
+    </section>
+
+    <!-- I MEMBRI: testi da completare -->
+    <section class="sezione">
+      <h2>Il gruppo</h2>
       <div class="griglia">
-        <div class="riquadro"><h3>Allenamenti</h3><p>[Da inserire] Giorno e orario</p></div>
-        <div class="riquadro"><h3>Dove</h3><p>[Da inserire] Palestra o sede</p></div>
-        <div class="riquadro"><h3>Costo</h3><p>[Da inserire] Quota annuale</p></div>
+        <div class="riquadro"><h3>Chi siamo</h3><p>[Testo provvisorio] Ragazze e ragazzi dai 6 anni in su, divisi per età.</p></div>
+        <div class="riquadro"><h3>Allenamenti</h3><p>[Da inserire] Giorno, orario e palestra.</p></div>
+        <div class="riquadro"><h3>Vuoi provare?</h3><p>[Testo provvisorio] La prima prova è gratuita, non serve esperienza.</p></div>
       </div>
-      <p class="centrato"><a href="scuola-musica.html#prova" class="bottone">Prenota una prova</a></p>
+    </section>
+
+    <!-- PROSSIMI EVENTI DEL GRUPPO: da dati/eventi.json (quelli con "sezione": "majorettes") -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Dove ci trovate</h2>
+      <div class="lista" id="eventi-futuri" data-sezione="majorettes" data-quanti="3"></div>
+      <p class="centrato"><a href="eventi.html" class="bottone">Calendario completo</a></p>
+    </section>
+
+    <!-- FOTO DEL GRUPPO: da dati/galleria.json (album con "sezione": "majorettes") -->
+    <section class="sezione">
+      <h2>Foto</h2>
+      <div id="foto-sezione" data-sezione="majorettes" data-quanti="6"></div>
+      <p class="centrato"><a href="galleria.html" class="bottone">Tutte le foto</a> <a href="scuola-musica.html#prova" class="bottone">Prenota una prova</a></p>
     </section>
   </main>
 

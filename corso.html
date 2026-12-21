@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corso · MusiCanova Possagno</title>
+  <meta name="description" content="Un corso della scuola di musica MusiCanova Possagno: descrizione, orari e insegnante.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <!-- PAGINA DI UN SINGOLO CORSO
+         Non si modifica: i testi arrivano da dati/corsi.json in base al link
+         (es. corso.html?corso=tromba mostra il corso con "id": "tromba") -->
+    <section class="testata">
+      <h1 id="corso-titolo">Corso</h1>
+      <p id="corso-sottotitolo"></p>
+    </section>
+
+    <section class="sezione">
+      <div id="corso"></div>
+      <p class="centrato"><a href="scuola-musica.html" class="bottone">‹ Tutti i corsi</a></p>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

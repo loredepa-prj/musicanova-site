@@ -1,18 +1,91 @@
 [
   {
-    "album": "Concerto di Natale 2026",
+    "album": "Concerto di Natale",
     "data": "2026-12-08",
+    "sezione": "banda",
     "foto": [
-      { "foto": "img/foto/banda-concerto.svg", "didascalia": "La Banda sul palco" },
-      { "foto": "img/foto/scuola-lezione.svg", "didascalia": "Gli allievi della scuola" }
+      {
+        "foto": "img/foto/banda-concerto.svg",
+        "didascalia": "La Banda sul palco"
+      },
+      {
+        "foto": "img/foto/scuola-lezione.svg",
+        "didascalia": "La Junior Band apre la serata"
+      }
     ]
   },
   {
-    "album": "Sfilata di Carnevale 2026",
-    "data": "2026-02-15",
+    "album": "Raduno provinciale Majorettes",
+    "data": "2026-09-20",
+    "sezione": "majorettes",
     "foto": [
-      { "foto": "img/foto/majorettes-sfilata.svg", "didascalia": "Le Majorettes in piazza" },
-      { "foto": "img/foto/banda-concerto.svg", "didascalia": "La Banda in sfilata" }
+      {
+        "foto": "img/foto/majorettes-sfilata.svg",
+        "didascalia": "La nuova coreografia"
+      },
+      {
+        "foto": "img/foto/majorettes-sfilata.svg",
+        "didascalia": "In sfilata"
+      }
+    ]
+  },
+  {
+    "album": "Saggio di fine anno",
+    "data": "2026-06-07",
+    "sezione": "scuola",
+    "foto": [
+      {
+        "foto": "img/foto/scuola-lezione.svg",
+        "didascalia": "Gli allievi della scuola"
+      }
+    ]
+  },
+  {
+    "album": "Yoga e Musica al parco",
+    "data": "2026-06-21",
+    "sezione": "yoga",
+    "foto": [
+      {
+        "foto": "img/foto/scuola-lezione.svg",
+        "didascalia": "Lezione all'aperto"
+      }
+    ]
+  },
+  {
+    "album": "Festa MusicAbili",
+    "data": "2026-05-16",
+    "sezione": "musicabili",
+    "foto": [
+      {
+        "foto": "img/foto/banda-concerto.svg",
+        "didascalia": "Suoniamo insieme"
+      }
+    ]
+  },
+  {
+    "album": "Sfilata di Carnevale",
+    "data": "2025-02-15",
+    "sezione": "majorettes",
+    "foto": [
+      {
+        "foto": "img/foto/majorettes-sfilata.svg",
+        "didascalia": "Le Majorettes in piazza"
+      },
+      {
+        "foto": "img/foto/banda-concerto.svg",
+        "didascalia": "La Banda in sfilata"
+      }
+    ]
+  },
+  {
+    "album": "Junior Band in concerto",
+    "data": "2025-11-30",
+    "sezione": "junior-band",
+    "foto": [
+      {
+        "foto": "img/foto/scuola-lezione.svg",
+        "didascalia": "I giovani musicisti"
+      }
     ]
   }
 ]

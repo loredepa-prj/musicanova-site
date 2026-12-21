@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banda musicale · MusiCanova Possagno</title>
+  <meta name="description" content="La Banda musicale MusiCanova di Possagno: chi siamo, il maestro, i musicisti, gli eventi e le foto.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
+  <header id="header"></header>
+
+  <main>
+    <section class="testata">
+      <h1>Banda musicale</h1>
+      <p>Il cuore dell'associazione: concerti, sfilate e servizi per il paese.</p>
+    </section>
+
+    <!-- DESCRIZIONE DEL GRUPPO -->
+    <section class="sezione">
+      <div class="due-colonne">
+        <div>
+          <h2>Chi siamo</h2>
+          <p>[Testo provvisorio] La Banda musicale è il gruppo storico dell'associazione: riunisce musicisti di tutte le età, dai ragazzi appena usciti dalla scuola di musica ai veterani.</p>
+          <p>[Testo provvisorio] Ogni anno suoniamo in concerti, feste di paese, processioni e cerimonie civili, e partecipiamo a raduni e concorsi bandistici.</p>
+        </div>
+        <img src="img/foto/banda-concerto.svg" alt="Banda musicale">
+      </div>
+    </section>
+
+    <!-- CHI GUIDA IL GRUPPO: si prende da dati/insegnanti.json (quelli con "banda" nelle sezioni) -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Il maestro</h2>
+      <div class="griglia" id="insegnanti" data-sezione="banda"></div>
+    </section>
+
+    <!-- I MEMBRI: testi da completare -->
+    <section class="sezione">
+      <h2>Il gruppo</h2>
+      <div class="griglia">
+        <div class="riquadro"><h3>Chi suona</h3><p>[Testo provvisorio] Circa 40 musicisti: legni, ottoni e percussioni.</p></div>
+        <div class="riquadro"><h3>Quando proviamo</h3><p>[Da inserire] Giorno, orario e sede delle prove.</p></div>
+        <div class="riquadro"><h3>Vuoi entrare?</h3><p>[Testo provvisorio] Se suoni già uno strumento, vieni a trovarci a una prova!</p></div>
+      </div>
+    </section>
+
+    <!-- PROSSIMI EVENTI DEL GRUPPO: da dati/eventi.json (quelli con "sezione": "banda") -->
+    <section class="sezione sfondo-chiaro">
+      <h2>Dove ci trovate</h2>
+      <div class="lista" id="eventi-futuri" data-sezione="banda" data-quanti="3"></div>
+      <p class="centrato"><a href="eventi.html" class="bottone">Calendario completo</a></p>
+    </section>
+
+    <!-- FOTO DEL GRUPPO: da dati/galleria.json (album con "sezione": "banda") -->
+    <section class="sezione">
+      <h2>Foto</h2>
+      <div id="foto-sezione" data-sezione="banda" data-quanti="6"></div>
+      <p class="centrato"><a href="galleria.html" class="bottone">Tutte le foto</a> <a href="contatti.html" class="bottone">Vuoi suonare con noi?</a></p>
+    </section>
+  </main>
+
+  <!-- Footer con contatti: si modifica in js/comune.js -->
+  <footer id="footer"></footer>
+
+  <script src="js/comune.js"></script>
+  <script src="js/contenuti.js"></script>
+</body>
+</html>

@@ -68,16 +68,31 @@ a { color: var(--blu); }
   position: absolute;
   top: 100%;
   right: 1.2rem;
-  min-width: 240px;
+  width: min(520px, calc(100vw - 2.4rem));
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  padding: 0.6rem 0;
   background: var(--bianco);
   border-radius: 0 0 8px 8px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
-.menu.aperto { display: block; }
-.menu ul { list-style: none; margin: 0; padding: 0.4rem 0; }
+.menu.aperto {
+  display: block;
+  columns: 2 200px;      /* due colonne se c'è spazio, una sul telefono */
+  column-gap: 0;
+}
+.menu > div { break-inside: avoid; }
+.menu ul { list-style: none; margin: 0 0 0.4rem; padding: 0; }
+.menu-gruppo {
+  margin: 0.4rem 1.2rem 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--rosso);
+  text-transform: uppercase;
+}
 .menu a {
   display: block;
-  padding: 0.6rem 1.2rem;
+  padding: 0.45rem 1.2rem;
   color: var(--blu);
   text-decoration: none;
 }
@@ -209,11 +224,12 @@ h2 { margin-top: 0; }
 .evento h3 { margin: 0; }
 .evento p { margin: 0.2rem 0 0; }
 .evento-dove { font-weight: bold; color: #555; }
+.evento { border-left: 6px solid var(--colore, var(--rosso)); }
 .evento-data {
   min-width: 70px;
   padding: 0.4rem;
   text-align: center;
-  background: var(--rosso);
+  background: var(--colore, var(--rosso));
   color: var(--bianco);
   border-radius: 6px;
   font-size: 0.8rem;
@@ -354,3 +370,166 @@ h2 { margin-top: 0; }
   font-size: 0.85rem;
   opacity: 0.75;
 }
+
+/* ---------- ETICHETTE COLORATE DELLE SEZIONI ---------- */
+/* I colori di ogni sezione si cambiano in dati/sezioni.json */
+.etichetta {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+.link { color: var(--rosso); font-weight: bold; }
+.spazio-sopra { margin-top: 2.5rem; }
+.corso-eta { color: var(--rosso); font-weight: bold; margin: 0; }
+
+/* ---------- CALENDARIO ---------- */
+.calendario { max-width: 900px; }
+.cal-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.cal-testa h3 { margin: 0; text-transform: capitalize; font-size: 1.4rem; }
+.cal-freccia {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blu);
+  color: var(--bianco);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.cal-griglia {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-nome { text-align: center; font-weight: bold; color: var(--blu); font-size: 0.85rem; }
+.cal-giorno {
+  min-height: 90px;
+  padding: 0.3rem;
+  background: var(--bianco);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cal-giorno.vuoto { background: transparent; }
+.cal-giorno.oggi { outline: 3px solid var(--rosso); }
+.cal-numero { display: block; font-size: 0.85rem; color: #666; }
+.cal-evento {
+  display: block;
+  margin-top: 2px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+.legenda-voce {
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--colore);
+  border-radius: 999px;
+  background: var(--colore);
+  color: var(--bianco);
+  font-weight: bold;
+  cursor: pointer;
+}
+.legenda-voce.spenta { background: var(--bianco); color: var(--colore); opacity: 0.6; }
+
+/* Sul telefono il calendario mostra solo un pallino colorato */
+@media (max-width: 600px) {
+  .cal-giorno { min-height: 54px; }
+  .cal-evento { height: 8px; padding: 0; font-size: 0; border-radius: 4px; }
+}
+
+/* ---------- NEWS IN STILE GIORNALE ---------- */
+.giornale-apertura {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 3px double var(--blu);
+}
+.giornale-apertura img { width: 100%; border-radius: 6px; }
+.giornale-apertura h3 { font-size: 2rem; line-height: 1.15; margin: 0.3rem 0 0.8rem; font-family: Georgia, "Times New Roman", serif; }
+.giornale-colonne {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.giornale-articolo {
+  padding-top: 1rem;
+  border-top: 1px solid #ccd3df;
+}
+.giornale-articolo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 0.6rem; }
+.giornale-articolo h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; margin: 0.3rem 0; }
+
+/* ---------- FILTRI (anni della fotogallery) ---------- */
+.filtri { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filtro {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--blu);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--blu);
+  font-weight: bold;
+  cursor: pointer;
+}
+.filtro.attivo { background: var(--blu); color: var(--bianco); }
+.anno { text-align: left; border-bottom: 3px solid var(--rosso); padding-bottom: 0.3rem; }
+.album h3 { margin-bottom: 0; }
+
+/* ---------- INSEGNANTI (scheda breve e palmares) ---------- */
+.insegnante-foto img { width: 100%; height: 100%; object-fit: cover; }
+.insegnante h4 { margin: 1rem 0 0.3rem; color: var(--rosso); }
+.palmares { text-align: left; margin: 0; padding-left: 1.2rem; }
+.insegnante-breve {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  text-decoration: none;
+  color: var(--testo);
+}
+.insegnante-breve .insegnante-foto { flex: none; width: 90px; height: 90px; margin: 0; }
+.insegnante-breve h3 { margin: 0; }
+
+/* ---------- DOMANDE FREQUENTI ---------- */
+.faq { max-width: 800px; }
+.faq details {
+  margin-bottom: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: var(--bianco);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.faq summary { font-weight: bold; color: var(--blu); cursor: pointer; }
+.faq details p { margin: 0.6rem 0 0; }
+
+/* Testo centrato con larghezza comoda da leggere */
+.testo { max-width: 800px; }
+.modulo-centro { text-align: center; }
+.modulo-centro .modulo { text-align: left; }
+.modulo-centro > p { text-align: center; }
+
+/* Insegnanti di un gruppo: schede centrate, anche se è una sola */
+#insegnanti[data-sezione] { display: flex; flex-wrap: wrap; justify-content: center; }
+#insegnanti[data-sezione] > * { flex: 0 1 420px; }
