@@ -486,6 +486,12 @@ async function contatti() {
     if (link) el.href = link;
     else el.hidden = true;
   });
+  // Mappa: "mappa" contiene le coordinate della sede, es. "45.852, 11.880"
+  document.querySelectorAll("[data-mappa]").forEach((el) => {
+    const [lat, lon] = String(c.mappa || "45.852, 11.880").split(",").map(Number);
+    const zona = [lon - 0.009, lat - 0.005, lon + 0.009, lat + 0.005].map((n) => n.toFixed(4)).join(",");
+    el.src = `https://www.openstreetmap.org/export/embed.html?bbox=${zona}&layer=mapnik&marker=${lat},${lon}`;
+  });
   // Se non c'è nessun social, si nasconde tutta la colonna "Seguici"
   document.querySelectorAll("[data-social]").forEach((el) => {
     el.hidden = !el.querySelector("[data-contatto-link]:not([hidden])");
