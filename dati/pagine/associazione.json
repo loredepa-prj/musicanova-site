@@ -4,15 +4,15 @@
   "foto": "img/foto/banda-concerto.svg",
   "direttivo": [
     {
-      "nome": "[Nome Cognome]",
+      "nome": "Gianni De Paoli",
       "ruolo": "Presidente"
     },
     {
-      "nome": "[Nome Cognome]",
+      "nome": "Michela De Paoli",
       "ruolo": "Vicepresidente"
     },
     {
-      "nome": "[Nome Cognome]",
+      "nome": "Nicola Guzzella",
       "ruolo": "Segretario"
     }
   ]
