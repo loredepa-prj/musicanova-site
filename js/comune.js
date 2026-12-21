@@ -103,6 +103,34 @@ if (footer) {
   `;
 }
 
+// ---------- DOMANDE CHE COMPAIONO SOLO SE SERVONO ----------
+// Un blocco con data-mostra-se="attivita=Majorettes" si vede solo quando
+// nel modulo il campo "attivita" vale "Majorettes". I campi nascosti
+// vengono anche disattivati: non sono obbligatori e non vengono inviati.
+function aggiornaDomande(modulo) {
+  for (const blocco of modulo.querySelectorAll("[data-mostra-se]")) {
+    const [campo, valore] = blocco.dataset.mostraSe.split("=");
+    const scelto = modulo.querySelector(`[name="${campo}"]:checked`);
+    const visibile = scelto && scelto.value === valore;
+    blocco.hidden = !visibile;
+    for (const elemento of blocco.querySelectorAll("input, select, textarea")) {
+      elemento.disabled = !visibile;
+    }
+  }
+}
+
+for (const modulo of document.querySelectorAll("form.modulo")) {
+  // Se si arriva con ?prova=majorettes (es. dalla pagina Majorettes) la scelta è già fatta
+  const prova = new URLSearchParams(location.search).get("prova");
+  if (prova === "majorettes") {
+    const scelta = modulo.querySelector('[name="attivita"][value="Majorettes"]');
+    if (scelta) scelta.checked = true;
+  }
+  modulo.addEventListener("change", () => aggiornaDomande(modulo));
+  modulo.addEventListener("reset", () => setTimeout(() => aggiornaDomande(modulo)));
+  aggiornaDomande(modulo);
+}
+
 // ---------- MODULI ----------
 // Ogni <form class="modulo"> ha un campo nascosto "modulo" che dice di che
 // richiesta si tratta (es. "Lezione di prova"): finisce nell'oggetto dell'email.

@@ -534,3 +534,30 @@ h2 { margin-top: 0; }
 /* Insegnanti di un gruppo: schede centrate, anche se è una sola */
 #insegnanti[data-sezione] { display: flex; flex-wrap: wrap; justify-content: center; }
 #insegnanti[data-sezione] > * { flex: 0 1 420px; }
+
+/* ---------- MODULO LEZIONE DI PROVA: scelta Scuola / Majorettes ---------- */
+.scelta-prova {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.scelta-prova legend { font-weight: bold; color: var(--blu); margin-bottom: 0.4rem; }
+.scelta-prova label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--blu);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.scelta-prova label:has(input:checked) { background: var(--blu); color: var(--bianco); }
+.domande {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1rem;
+}
+.domande[hidden] { display: none; }

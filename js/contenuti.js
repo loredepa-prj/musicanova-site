@@ -419,7 +419,7 @@ async function corso(contenitore) {
 async function sceltaCorso(select) {
   const lista = await caricaDati("corsi.json");
   select.innerHTML += lista.map((c) => `<option>${pulisci(c.nome)}</option>`).join("")
-    + "<option>Majorettes</option><option>Junior Band</option><option>Non lo so ancora</option>";
+    + "<option>Junior Band</option><option>Non lo so ancora</option>";
   // Se si arriva dalla pagina di un corso, il corso è già scelto
   const id = new URLSearchParams(location.search).get("corso");
   const scelto = lista.find((c) => c.id === id);
