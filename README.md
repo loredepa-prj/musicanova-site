@@ -60,5 +60,5 @@ In alternativa guarda direttamente il sito online.
 
 ## Moduli (lezione di prova, Yoga e Musica, contatti)
 Le richieste arrivano per email con il servizio gratuito Web3Forms (250 invii al mese).
-Per attivarli: crea la chiave su https://web3forms.com con l'email dell'associazione e incollala in
-`CHIAVE_MODULI` in cima a `js/comune.js`. Finché è vuota i moduli funzionano solo per prova.
+La chiave dell'associazione è già in `CHIAVE_MODULI` in cima a `js/comune.js`.
+Le richieste si vedono anche nel pannello di web3forms.com (ultimi 30 giorni).
