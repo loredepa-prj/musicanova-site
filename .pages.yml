@@ -262,6 +262,7 @@ content:
       - { name: telefono, label: Telefono, type: string }
       - { name: indirizzo, label: Indirizzo della sede, type: string }
       - { name: paese, label: Paese, type: string }
+      - { name: mappa, label: Posizione sulla mappa, type: string, description: "Coordinate della sede, es. 45.852, 11.880. Si trovano su Google Maps: tasto destro sul punto esatto e clic sui numeri, che vengono copiati." }
       - { name: facebook, label: Link alla pagina Facebook, type: string, description: Lascia vuoto per nasconderlo }
       - { name: instagram, label: Link al profilo Instagram, type: string, description: Lascia vuoto per nasconderlo }
 
