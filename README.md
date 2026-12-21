@@ -25,7 +25,24 @@ e mette le foto nuove in `img/foto/` (le foto degli insegnanti in `img/insegnant
 | `dati/carosello.json` | le foto che scorrono nella home |
 | `dati/corsi.json` | i corsi della scuola di musica (ognuno ha la sua pagina automatica) |
 | `dati/insegnanti.json` | insegnanti con foto, descrizione e palmares |
-| `dati/sezioni.json` | i gruppi e progetti con il loro colore |
+| `dati/sezioni.json` | i gruppi e progetti con colore, icona e descrizione breve (riquadri "Le nostre attività") |
+| `dati/contatti.json` | email, telefono, indirizzo e social (footer e pagina Contatti) |
+| `dati/pagine/*.json` | i testi descrittivi di ogni pagina: sottotitolo, presentazione, foto, riquadri, direttivo, domande frequenti |
+
+### Il pannello dei contenuti (per chi non tocca il codice)
+I file qui sopra si possono modificare con moduli semplici da **https://app.pagescms.org** (Pages CMS, gratuito).
+Cosa mostra il pannello e con quali campi è deciso nel file `.pages.yml`: ogni salvataggio diventa una modifica
+su GitHub e il sito si aggiorna da solo in un paio di minuti. Le foto caricate dal pannello finiscono in `img/foto/`
+(quelle degli insegnanti in `img/insegnanti/`).
+
+Se si aggiunge un nuovo campo a un file dati, va aggiunto anche in `.pages.yml`,
+altrimenti il pannello, salvando, lo cancella.
+
+### Come funzionano i testi delle pagine
+Nell'HTML il `<main>` dice da quale file prendere i testi (`<main data-pagina="banda">` → `dati/pagine/banda.json`)
+e gli elementi vuoti dicono quale testo mettere: `data-testo="sottotitolo"`, `data-paragrafi="descrizione"`
+(le righe vuote dividono i paragrafi), `data-foto="foto"`, `data-riquadri="riquadri"`, `data-persone="direttivo"`, `data-faq="faq"`.
+Il codice che li riempie è in `js/contenuti.js`, sezione "TESTI DELLE PAGINE".
 
 Esempio di evento:
 ```json

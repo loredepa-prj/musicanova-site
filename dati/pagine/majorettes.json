@@ -1,0 +1,19 @@
+{
+  "sottotitolo": "Coreografie, sfilate e tanta energia.",
+  "descrizione": "[Testo provvisorio] Il gruppo Majorettes accompagna la Banda musicale nelle sfilate e nelle feste con coreografie e uso del bastone.\n\n[Testo provvisorio] Ci alleniamo durante tutto l'anno e partecipiamo a raduni provinciali e regionali.",
+  "foto": "img/foto/majorettes-sfilata.svg",
+  "riquadri": [
+    {
+      "titolo": "Chi siamo",
+      "testo": "[Testo provvisorio] Ragazze e ragazzi dai 6 anni in su, divisi per età."
+    },
+    {
+      "titolo": "Allenamenti",
+      "testo": "[Da inserire] Giorno, orario e palestra."
+    },
+    {
+      "titolo": "Vuoi provare?",
+      "testo": "[Testo provvisorio] La prima prova è gratuita, non serve esperienza."
+    }
+  ]
+}

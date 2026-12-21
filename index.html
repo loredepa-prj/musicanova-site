@@ -12,7 +12,8 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="home">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/home.json -->
     <!-- IMMAGINI CHE SCORRONO: le foto si cambiano nel file dati/carosello.json -->
     <section class="carosello" id="carosello" aria-label="Foto in evidenza">
       <div class="slides"></div>
@@ -23,14 +24,8 @@
     <!-- PRESENTAZIONE -->
     <section class="sezione presentazione">
       <h1>MusiCanova Possagno</h1>
-      <p class="sottotitolo">Musica, festa e comunità a Possagno.</p>
-      <p>
-        [Testo provvisorio] Siamo un'associazione musicale che riunisce la Banda musicale,
-        le Majorettes, la Junior Band e una scuola di musica aperta a tutte le età. Portiamo la
-        musica nelle piazze, nelle feste e nelle occasioni importanti del paese,
-        e crediamo che la musica sia di tutti: per questo seguiamo anche progetti
-        come MusicAbili e Yoga e Musica.
-      </p>
+      <p class="sottotitolo" data-testo="sottotitolo"></p>
+      <div data-paragrafi="descrizione"></div>
       <a href="associazione.html" class="bottone">Scopri chi siamo</a>
     </section>
 
@@ -48,41 +43,10 @@
       <p class="centrato"><a href="news.html" class="bottone">Tutte le news</a></p>
     </section>
 
-    <!-- LE NOSTRE ATTIVITÀ: ogni riquadro porta alla sua pagina -->
+    <!-- LE NOSTRE ATTIVITÀ: icona e testo di ogni riquadro si scrivono in dati/sezioni.json -->
     <section class="sezione sfondo-chiaro">
       <h2>Le nostre attività</h2>
-      <div class="griglia">
-        <a href="banda.html" class="scheda">
-          <span class="scheda-icona">🎺</span>
-          <h3>Banda musicale</h3>
-          <p>Concerti, servizi e manifestazioni durante tutto l'anno.</p>
-        </a>
-        <a href="majorettes.html" class="scheda">
-          <span class="scheda-icona">✨</span>
-          <h3>Majorettes</h3>
-          <p>Coreografie, sfilate e tanta energia.</p>
-        </a>
-        <a href="junior-band.html" class="scheda">
-          <span class="scheda-icona">🎷</span>
-          <h3>Junior Band</h3>
-          <p>La banda dei giovani musicisti.</p>
-        </a>
-        <a href="scuola-musica.html" class="scheda">
-          <span class="scheda-icona">🎼</span>
-          <h3>Scuola di musica</h3>
-          <p>Corsi di strumento per bambini e adulti. Prenota una lezione di prova gratuita.</p>
-        </a>
-        <a href="musicabili.html" class="scheda">
-          <span class="scheda-icona">🤝</span>
-          <h3>MusicAbili</h3>
-          <p>Musicoterapia per persone con disabilità.</p>
-        </a>
-        <a href="yoga-musica.html" class="scheda">
-          <span class="scheda-icona">🧘</span>
-          <h3>Yoga e Musica</h3>
-          <p>Lo yoga accompagnato dalla musica dal vivo.</p>
-        </a>
-      </div>
+      <div class="griglia" id="attivita" data-senza="associazione"></div>
     </section>
   </main>
 

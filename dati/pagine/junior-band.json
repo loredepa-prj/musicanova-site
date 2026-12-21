@@ -1,0 +1,19 @@
+{
+  "sottotitolo": "La banda dei giovani musicisti.",
+  "descrizione": "[Testo provvisorio] La Junior Band è il primo passo per suonare insieme: riunisce gli allievi della scuola di musica che hanno imparato le basi dello strumento.\n\n[Testo provvisorio] Il progetto aiuta i ragazzi a fare esperienza di gruppo, a esibirsi in pubblico e a prepararsi per entrare nella Banda musicale.",
+  "foto": "img/foto/scuola-lezione.svg",
+  "riquadri": [
+    {
+      "titolo": "A chi è rivolta",
+      "testo": "[Testo provvisorio] Ragazzi dai 9 ai 16 anni, dopo almeno un anno di strumento."
+    },
+    {
+      "titolo": "Cosa facciamo",
+      "testo": "[Testo provvisorio] Prove settimanali, saggi, concerti e uscite con la Banda."
+    },
+    {
+      "titolo": "Quando proviamo",
+      "testo": "[Da inserire] Giorno, orario e sede."
+    }
+  ]
+}

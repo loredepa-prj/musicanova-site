@@ -1,0 +1,280 @@
+# =========================================================
+# CONFIGURAZIONE DEL PANNELLO DEI CONTENUTI (Pages CMS)
+# Pannello: https://app.pagescms.org
+# Qui si decide QUALI file può modificare la persona incaricata
+# e con quali campi. Il resto del sito (struttura, stili, codice)
+# dal pannello non si vede e non si può rompere.
+# =========================================================
+
+# Dove finiscono le foto caricate dal pannello
+media:
+  - name: foto
+    label: Foto
+    input: img/foto
+    output: img/foto
+  - name: insegnanti
+    label: Foto insegnanti
+    input: img/insegnanti
+    output: img/insegnanti
+
+# Un messaggio leggibile nella cronologia di GitHub per ogni salvataggio
+commit:
+  identity: user
+
+content:
+  # ---------------- NOTIZIE E CALENDARIO ----------------
+  - name: eventi
+    label: Eventi
+    icon: Calendar03
+    type: file
+    path: dati/eventi.json
+    list: true
+    fields:
+      - { name: data, label: Data, type: date, required: true }
+      - { name: ora, label: Ora, type: string, description: "Es. 20:30" }
+      - &sezione
+        name: sezione
+        label: Gruppo o progetto
+        type: select
+        required: true
+        description: Decide il colore e in quale pagina compare
+        options:
+          values:
+            - { value: banda, label: Banda musicale }
+            - { value: majorettes, label: Majorettes }
+            - { value: junior-band, label: Junior Band }
+            - { value: scuola, label: Scuola di musica }
+            - { value: musicabili, label: MusicAbili }
+            - { value: yoga, label: Yoga e Musica }
+            - { value: associazione, label: Associazione }
+      - { name: titolo, label: Titolo, type: string, required: true }
+      - { name: luogo, label: Luogo, type: string }
+      - { name: descrizione, label: Descrizione, type: text }
+
+  - name: news
+    label: News
+    icon: News01
+    type: file
+    path: dati/news.json
+    list: true
+    fields:
+      - { name: data, label: Data, type: date, required: true }
+      - *sezione
+      - { name: titolo, label: Titolo, type: string, required: true }
+      - { name: foto, label: Foto (facoltativa), type: image, options: { media: foto } }
+      - { name: testo, label: Testo, type: text, required: true }
+
+  # ---------------- FOTO ----------------
+  - name: galleria
+    label: Fotogallery (album)
+    icon: Album02
+    type: file
+    path: dati/galleria.json
+    list: true
+    fields:
+      - { name: album, label: Nome dell'album, type: string, required: true }
+      - { name: data, label: Data dell'evento, type: date, required: true, description: L'anno decide in quale anno compare }
+      - *sezione
+      - name: foto
+        label: Foto
+        type: object
+        list: true
+        fields:
+          - { name: foto, label: Foto, type: image, required: true, options: { media: foto } }
+          - { name: didascalia, label: Didascalia, type: string }
+
+  - name: carosello
+    label: Foto che scorrono in home
+    icon: Image02
+    type: file
+    path: dati/carosello.json
+    list: true
+    fields:
+      - { name: foto, label: Foto, type: image, required: true, options: { media: foto } }
+      - { name: didascalia, label: Didascalia, type: string }
+
+  # ---------------- SCUOLA DI MUSICA ----------------
+  - name: corsi
+    label: Corsi
+    icon: MusicNote03
+    type: file
+    path: dati/corsi.json
+    list: true
+    fields:
+      - { name: id, label: Codice del corso, type: string, required: true, description: "Parola corta senza spazi né accenti (es. tromba). Compare nel link della pagina del corso: meglio non cambiarla dopo." }
+      - { name: nome, label: Nome del corso, type: string, required: true }
+      - { name: icona, label: Icona (emoji), type: string }
+      - { name: eta, label: Età, type: string, description: "Es. Dagli 8 anni" }
+      - { name: breve, label: Descrizione breve, type: string, description: Compare nel riquadro dell'elenco corsi }
+      - { name: descrizione, label: Descrizione completa, type: text }
+      - { name: orari, label: Giorni e orari, type: string }
+      - { name: foto, label: Foto, type: image, options: { media: foto } }
+      - name: insegnanti
+        label: Insegnanti
+        type: reference
+        options:
+          collection: insegnanti
+          value: "{id}"
+          label: "{nome} · {ruolo}"
+          multiple: true
+
+  - name: insegnanti
+    label: Insegnanti
+    icon: Teacher
+    type: file
+    path: dati/insegnanti.json
+    list: true
+    fields:
+      - { name: id, label: Codice, type: string, required: true, description: "Parola corta senza spazi né accenti (es. maestro-banda). Serve a collegare l'insegnante ai corsi." }
+      - { name: nome, label: Nome e cognome, type: string, required: true }
+      - { name: ruolo, label: Ruolo, type: string }
+      - name: sezioni
+        label: Compare nelle pagine di
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: banda, label: Banda musicale }
+            - { value: majorettes, label: Majorettes }
+            - { value: junior-band, label: Junior Band }
+            - { value: scuola, label: Scuola di musica }
+            - { value: musicabili, label: MusicAbili }
+            - { value: yoga, label: Yoga e Musica }
+            - { value: associazione, label: Associazione }
+      - { name: foto, label: Foto, type: image, options: { media: insegnanti } }
+      - { name: breve, label: Presentazione breve, type: string, description: Compare nella pagina del corso }
+      - { name: descrizione, label: Presentazione completa, type: text }
+      - { name: palmares, label: Palmares, type: string, list: true }
+
+  # ---------------- TESTI DELLE PAGINE ----------------
+  - name: pagine
+    label: Testi delle pagine
+    type: group
+    items:
+      - name: pagina-home
+        label: Home
+        type: file
+        path: dati/pagine/home.json
+        fields:
+          - &sottotitolo { name: sottotitolo, label: Sottotitolo, type: string }
+          - &descrizione { name: descrizione, label: Testo di presentazione, type: text, description: Lascia una riga vuota per andare a capo con un nuovo paragrafo }
+
+      - name: pagina-associazione
+        label: Chi siamo
+        type: file
+        path: dati/pagine/associazione.json
+        fields:
+          - *sottotitolo
+          - { name: descrizione, label: La nostra storia, type: text, description: Lascia una riga vuota per andare a capo con un nuovo paragrafo }
+          - &foto { name: foto, label: Foto, type: image, options: { media: foto } }
+          - name: direttivo
+            label: Il direttivo
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: Nome e cognome, type: string }
+              - { name: ruolo, label: Ruolo, type: string }
+
+      - name: pagina-banda
+        label: Banda musicale
+        type: file
+        path: dati/pagine/banda.json
+        fields:
+          - *sottotitolo
+          - *descrizione
+          - *foto
+          - &riquadri
+            name: riquadri
+            label: Riquadri
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: testo, label: Testo, type: text }
+
+      - name: pagina-majorettes
+        label: Majorettes
+        type: file
+        path: dati/pagine/majorettes.json
+        fields: [*sottotitolo, *descrizione, *foto, *riquadri]
+
+      - name: pagina-junior-band
+        label: Junior Band
+        type: file
+        path: dati/pagine/junior-band.json
+        fields: [*sottotitolo, *descrizione, *foto, *riquadri]
+
+      - name: pagina-scuola-musica
+        label: Scuola di musica
+        type: file
+        path: dati/pagine/scuola-musica.json
+        fields: [*sottotitolo, *descrizione, *foto]
+
+      - name: pagina-musicabili
+        label: MusicAbili
+        type: file
+        path: dati/pagine/musicabili.json
+        fields:
+          - *sottotitolo
+          - *descrizione
+          - *foto
+          - name: riquadri
+            label: Cosa facciamo
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: testo, label: Testo, type: text }
+          - &progetti
+            name: progetti
+            label: Progetti collegati
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: testo, label: Testo, type: text }
+
+      - name: pagina-yoga-musica
+        label: Yoga e Musica
+        type: file
+        path: dati/pagine/yoga-musica.json
+        fields:
+          - *sottotitolo
+          - *descrizione
+          - *foto
+          - *progetti
+          - name: faq
+            label: Domande frequenti
+            type: object
+            list: true
+            fields:
+              - { name: domanda, label: Domanda, type: string }
+              - { name: risposta, label: Risposta, type: text }
+
+  # ---------------- IMPOSTAZIONI ----------------
+  - name: contatti
+    label: Contatti
+    icon: Contact
+    type: file
+    path: dati/contatti.json
+    fields:
+      - { name: email, label: Email, type: string }
+      - { name: telefono, label: Telefono, type: string }
+      - { name: indirizzo, label: Indirizzo della sede, type: string }
+      - { name: paese, label: Paese, type: string }
+      - { name: facebook, label: Link alla pagina Facebook, type: string, description: Lascia vuoto per nasconderlo }
+      - { name: instagram, label: Link al profilo Instagram, type: string, description: Lascia vuoto per nasconderlo }
+
+  - name: sezioni
+    label: Gruppi e progetti (colori)
+    icon: PaintBoard
+    type: file
+    path: dati/sezioni.json
+    list: true
+    fields:
+      - { name: id, label: Codice, type: string, readonly: true }
+      - { name: nome, label: Nome, type: string, required: true }
+      - { name: colore, label: Colore, type: string, description: "Codice colore, es. #1b3a73" }
+      - { name: pagina, label: Pagina, type: string, readonly: true }
+      - { name: icona, label: Icona (emoji), type: string }
+      - { name: breve, label: Descrizione breve, type: string, description: Compare nei riquadri "Le nostre attività" }

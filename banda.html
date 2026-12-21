@@ -12,10 +12,11 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="banda">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/banda.json -->
     <section class="testata">
       <h1>Banda musicale</h1>
-      <p>Il cuore dell'associazione: concerti, sfilate e servizi per il paese.</p>
+      <p data-testo="sottotitolo"></p>
     </section>
 
     <!-- DESCRIZIONE DEL GRUPPO -->
@@ -23,10 +24,9 @@
       <div class="due-colonne">
         <div>
           <h2>Chi siamo</h2>
-          <p>[Testo provvisorio] La Banda musicale è il gruppo storico dell'associazione: riunisce musicisti di tutte le età, dai ragazzi appena usciti dalla scuola di musica ai veterani.</p>
-          <p>[Testo provvisorio] Ogni anno suoniamo in concerti, feste di paese, processioni e cerimonie civili, e partecipiamo a raduni e concorsi bandistici.</p>
+          <div data-paragrafi="descrizione"></div>
         </div>
-        <img src="img/foto/banda-concerto.svg" alt="Banda musicale">
+        <img data-foto="foto" alt="Banda musicale">
       </div>
     </section>
 
@@ -36,14 +36,10 @@
       <div class="griglia" id="insegnanti" data-sezione="banda"></div>
     </section>
 
-    <!-- I MEMBRI: testi da completare -->
+    <!-- I RIQUADRI: si scrivono nel file dati/pagine (campo "riquadri") -->
     <section class="sezione">
       <h2>Il gruppo</h2>
-      <div class="griglia">
-        <div class="riquadro"><h3>Chi suona</h3><p>[Testo provvisorio] Circa 40 musicisti: legni, ottoni e percussioni.</p></div>
-        <div class="riquadro"><h3>Quando proviamo</h3><p>[Da inserire] Giorno, orario e sede delle prove.</p></div>
-        <div class="riquadro"><h3>Vuoi entrare?</h3><p>[Testo provvisorio] Se suoni già uno strumento, vieni a trovarci a una prova!</p></div>
-      </div>
+      <div class="griglia" data-riquadri="riquadri"></div>
     </section>
 
     <!-- PROSSIMI EVENTI DEL GRUPPO: da dati/eventi.json (quelli con "sezione": "banda") -->

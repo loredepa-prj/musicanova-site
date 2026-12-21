@@ -1,9 +1,58 @@
 [
-  { "id": "banda",        "nome": "Banda musicale",   "colore": "#1b3a73", "pagina": "banda.html" },
-  { "id": "majorettes",   "nome": "Majorettes",       "colore": "#b3121b", "pagina": "majorettes.html" },
-  { "id": "junior-band",  "nome": "Junior Band",      "colore": "#e07b00", "pagina": "junior-band.html" },
-  { "id": "scuola",       "nome": "Scuola di musica", "colore": "#2e7d32", "pagina": "scuola-musica.html" },
-  { "id": "musicabili",   "nome": "MusicAbili",       "colore": "#7b3fa0", "pagina": "musicabili.html" },
-  { "id": "yoga",         "nome": "Yoga e Musica",    "colore": "#00838f", "pagina": "yoga-musica.html" },
-  { "id": "associazione", "nome": "Associazione",     "colore": "#555555", "pagina": "associazione.html" }
+  {
+    "id": "banda",
+    "nome": "Banda musicale",
+    "colore": "#1b3a73",
+    "pagina": "banda.html",
+    "icona": "🎺",
+    "breve": "Concerti, servizi e manifestazioni durante tutto l'anno."
+  },
+  {
+    "id": "majorettes",
+    "nome": "Majorettes",
+    "colore": "#b3121b",
+    "pagina": "majorettes.html",
+    "icona": "✨",
+    "breve": "Coreografie, sfilate e tanta energia."
+  },
+  {
+    "id": "junior-band",
+    "nome": "Junior Band",
+    "colore": "#e07b00",
+    "pagina": "junior-band.html",
+    "icona": "🎷",
+    "breve": "La banda dei giovani musicisti."
+  },
+  {
+    "id": "scuola",
+    "nome": "Scuola di musica",
+    "colore": "#2e7d32",
+    "pagina": "scuola-musica.html",
+    "icona": "🎼",
+    "breve": "Corsi di strumento per bambini e adulti. Prenota una lezione di prova gratuita."
+  },
+  {
+    "id": "musicabili",
+    "nome": "MusicAbili",
+    "colore": "#7b3fa0",
+    "pagina": "musicabili.html",
+    "icona": "🤝",
+    "breve": "Musicoterapia per persone con disabilità."
+  },
+  {
+    "id": "yoga",
+    "nome": "Yoga e Musica",
+    "colore": "#00838f",
+    "pagina": "yoga-musica.html",
+    "icona": "🧘",
+    "breve": "Lo yoga accompagnato dalla musica dal vivo."
+  },
+  {
+    "id": "associazione",
+    "nome": "Associazione",
+    "colore": "#555555",
+    "pagina": "associazione.html",
+    "icona": "🏛️",
+    "breve": "L'associazione: storia, direttivo e assemblee."
+  }
 ]

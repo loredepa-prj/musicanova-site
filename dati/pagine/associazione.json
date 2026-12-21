@@ -1,0 +1,19 @@
+{
+  "sottotitolo": "La storia e le persone dell'associazione MusiCanova.",
+  "descrizione": "[Testo provvisorio] L'associazione nasce a Possagno con la Banda musicale e nel tempo è cresciuta: sono arrivate le Majorettes, la Junior Band, la scuola di musica e i progetti dedicati a tutta la comunità.\n\n[Testo provvisorio] Qui si può raccontare l'anno di fondazione, i maestri che si sono succeduti, i momenti più importanti e i premi ricevuti.",
+  "foto": "img/foto/banda-concerto.svg",
+  "direttivo": [
+    {
+      "nome": "[Nome Cognome]",
+      "ruolo": "Presidente"
+    },
+    {
+      "nome": "[Nome Cognome]",
+      "ruolo": "Vicepresidente"
+    },
+    {
+      "nome": "[Nome Cognome]",
+      "ruolo": "Segretario"
+    }
+  ]
+}

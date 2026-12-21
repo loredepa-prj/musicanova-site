@@ -16,15 +16,9 @@ const MENU = [
   { gruppo: "", voci: [["Contatti", "contatti.html"]] },
 ];
 
-// ---------- CONTATTI (usati nel footer) ----------
-const CONTATTI = {
-  email: "[da inserire]",
-  telefono: "[da inserire]",
-  indirizzo: "[Indirizzo della sede da inserire]",
-  paese: "Possagno (TV)",
-  facebook: "#",
-  instagram: "#",
-};
+// ---------- CONTATTI ----------
+// Email, telefono, indirizzo e social NON si scrivono qui:
+// stanno nel file dati/contatti.json (js/contenuti.js li mette nel footer).
 
 // ---------- INVIO DEI MODULI ----------
 // I moduli (lezione di prova, domande, contatti) vengono inviati per email
@@ -89,19 +83,19 @@ if (footer) {
     <div class="footer-colonne">
       <div>
         <h3>Contatti</h3>
-        <p>Email: ${CONTATTI.email}<br>Telefono: ${CONTATTI.telefono}</p>
+        <p>Email: <span data-contatto="email"></span><br>Telefono: <span data-contatto="telefono"></span></p>
         <a href="contatti.html">Scrivici</a>
       </div>
       <div>
         <h3>Dove trovarci</h3>
-        <p>${CONTATTI.indirizzo}<br>${CONTATTI.paese}</p>
+        <p><span data-contatto="indirizzo"></span><br><span data-contatto="paese"></span></p>
         <a href="contatti.html#mappa">Vedi la mappa</a>
       </div>
-      <div>
+      <div data-social>
         <h3>Seguici</h3>
-        <p>
-          <a href="${CONTATTI.facebook}">Facebook</a><br>
-          <a href="${CONTATTI.instagram}">Instagram</a>
+        <p class="social">
+          <a data-contatto-link="facebook">Facebook</a>
+          <a data-contatto-link="instagram">Instagram</a>
         </p>
       </div>
     </div>

@@ -12,19 +12,19 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="yoga-musica">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/yoga-musica.json -->
     <section class="testata">
       <h1>Yoga e Musica</h1>
-      <p>Lo yoga accompagnato dalla musica dal vivo.</p>
+      <p data-testo="sottotitolo"></p>
     </section>
 
     <section class="sezione">
       <div class="due-colonne">
-        <img src="img/foto/scuola-lezione.svg" alt="Una lezione di Yoga e Musica">
+        <img data-foto="foto" alt="Una lezione di Yoga e Musica">
         <div>
           <h2>Il progetto</h2>
-          <p>[Testo provvisorio] Un percorso che unisce la pratica dello yoga al suono degli strumenti suonati dal vivo, per un momento di rilassamento, respiro e ascolto.</p>
-          <p>[Testo provvisorio] Le lezioni sono adatte a tutti, anche a chi non ha mai fatto yoga.</p>
+          <div data-paragrafi="descrizione"></div>
           <a href="#partecipa" class="bottone">Voglio partecipare</a>
         </div>
       </div>
@@ -38,11 +38,7 @@
 
     <section class="sezione">
       <h2>Progetti collegati</h2>
-      <div class="griglia">
-        <div class="riquadro"><h3>Lezioni settimanali</h3><p>[Da inserire] Giorno, orario e sede.</p></div>
-        <div class="riquadro"><h3>Yoga al parco</h3><p>[Testo provvisorio] In estate, lezioni all'aperto con musica dal vivo.</p></div>
-        <div class="riquadro"><h3>Suono e meditazione</h3><p>[Da inserire] Incontri speciali con campane tibetane e altri strumenti.</p></div>
-      </div>
+      <div class="griglia" data-riquadri="progetti"></div>
     </section>
 
     <section class="sezione sfondo-chiaro">
@@ -50,27 +46,10 @@
       <div id="foto-sezione" data-sezione="yoga"></div>
     </section>
 
-    <!-- DOMANDE FREQUENTI: per aggiungerne una copia un blocco <details> -->
+    <!-- DOMANDE FREQUENTI: si scrivono in dati/pagine/yoga-musica.json -->
     <section class="sezione">
       <h2>Domande frequenti</h2>
-      <div class="faq">
-        <details>
-          <summary>Devo avere già esperienza di yoga?</summary>
-          <p>[Testo provvisorio] No, le lezioni sono adatte anche ai principianti.</p>
-        </details>
-        <details>
-          <summary>Cosa devo portare?</summary>
-          <p>[Testo provvisorio] Un tappetino, abiti comodi e una coperta leggera.</p>
-        </details>
-        <details>
-          <summary>Quanto costa?</summary>
-          <p>[Da inserire] Costo della singola lezione o del pacchetto.</p>
-        </details>
-        <details>
-          <summary>Posso fare una lezione di prova?</summary>
-          <p>[Testo provvisorio] Sì, la prima lezione è gratuita. Scrivici con il modulo qui sotto.</p>
-        </details>
-      </div>
+      <div class="faq" data-faq="faq"></div>
     </section>
 
     <!-- MODULO: le richieste arrivano per email (vedi CHIAVE_MODULI in js/comune.js) -->

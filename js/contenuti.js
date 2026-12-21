@@ -8,6 +8,8 @@
 //   dati/insegnanti.json → gli insegnanti (con foto e palmares)
 //   dati/carosello.json  → le foto che scorrono nella home
 //   dati/galleria.json   → gli album della fotogallery
+//   dati/contatti.json   → email, telefono, indirizzo e social (footer e pagina Contatti)
+//   dati/pagine/*.json   → i testi descrittivi di ogni pagina (un file per pagina)
 // Questo file legge quei dati e li mette nelle pagine, nei punti
 // segnati con un id (es. <div id="eventi-futuri">).
 // =========================================================
@@ -424,12 +426,82 @@ async function sceltaCorso(select) {
   if (scelto) select.value = scelto.nome;
 }
 
+// ---------- TESTI DELLE PAGINE ----------
+// Ogni pagina con <main data-pagina="banda"> prende i suoi testi da dati/pagine/banda.json.
+// Nell'HTML si segna dove va ogni testo:
+//   data-testo="sottotitolo"     → un testo semplice
+//   data-paragrafi="descrizione" → un testo lungo; le righe vuote lo dividono in paragrafi
+//   data-foto="foto"             → l'indirizzo di una foto
+//   data-riquadri="riquadri"     → una lista di riquadri con titolo e testo
+//   data-persone="direttivo"     → una lista di persone con nome e ruolo
+//   data-faq="faq"               → una lista di domande e risposte
+
+function paragrafi(testo) {
+  return String(testo ?? "").split(/\n\s*\n/).filter((p) => p.trim())
+    .map((p) => `<p>${pulisci(p.trim()).replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+async function testiPagina(main) {
+  const testi = await caricaDati("pagine/" + main.dataset.pagina + ".json");
+  main.querySelectorAll("[data-testo]").forEach((el) => { el.textContent = testi[el.dataset.testo] ?? ""; });
+  main.querySelectorAll("[data-paragrafi]").forEach((el) => { el.innerHTML = paragrafi(testi[el.dataset.paragrafi]); });
+  main.querySelectorAll("[data-foto]").forEach((el) => {
+    if (testi[el.dataset.foto]) el.src = testi[el.dataset.foto];
+    else el.remove(); // nessuna foto scelta: si toglie il riquadro vuoto
+  });
+  main.querySelectorAll("[data-riquadri]").forEach((el) => {
+    el.innerHTML = (testi[el.dataset.riquadri] || []).map((r) =>
+      `<div class="riquadro"><h3>${pulisci(r.titolo)}</h3>${paragrafi(r.testo)}</div>`).join("");
+  });
+  main.querySelectorAll("[data-persone]").forEach((el) => {
+    el.innerHTML = (testi[el.dataset.persone] || []).map((p) =>
+      `<div class="riquadro centrato"><h3>${pulisci(p.nome)}</h3><p>${pulisci(p.ruolo)}</p></div>`).join("");
+  });
+  main.querySelectorAll("[data-faq]").forEach((el) => {
+    el.innerHTML = (testi[el.dataset.faq] || []).map((f) =>
+      `<details><summary>${pulisci(f.domanda)}</summary>${paragrafi(f.risposta)}</details>`).join("");
+  });
+}
+
+// <div id="attivita"> → un riquadro per ogni gruppo o progetto, da dati/sezioni.json
+// (con data-senza="associazione" si salta quella sezione)
+async function attivita(contenitore) {
+  const lista = Object.values(SEZIONI).filter((s) => s.id !== contenitore.dataset.senza);
+  contenitore.innerHTML = lista.map((s) => `
+    <a href="${pulisci(s.pagina)}" class="scheda">
+      ${s.icona ? `<span class="scheda-icona">${pulisci(s.icona)}</span>` : ""}
+      <h3>${pulisci(s.nome)}</h3>
+      <p>${pulisci(s.breve)}</p>
+    </a>`).join("");
+}
+
+// ---------- CONTATTI ----------
+// <span data-contatto="email"> → si riempie con il valore di dati/contatti.json
+// <a data-contatto-link="facebook"> → link ai social (nascosto se vuoto)
+async function contatti() {
+  const c = await caricaDati("contatti.json");
+  document.querySelectorAll("[data-contatto]").forEach((el) => { el.textContent = c[el.dataset.contatto] ?? ""; });
+  document.querySelectorAll("[data-contatto-link]").forEach((el) => {
+    const link = c[el.dataset.contattoLink];
+    if (link) el.href = link;
+    else el.hidden = true;
+  });
+  // Se non c'è nessun social, si nasconde tutta la colonna "Seguici"
+  document.querySelectorAll("[data-social]").forEach((el) => {
+    el.hidden = !el.querySelector("[data-contatto-link]:not([hidden])");
+  });
+}
+
 // ---------- AVVIO ----------
 // Prima legge le sezioni (servono per i colori), poi riempie la pagina
 caricaDati("sezioni.json")
   .then((lista) => { for (const s of lista) SEZIONI[s.id] = s; })
   .catch(() => {})
   .finally(function () {
+    const main = document.querySelector("main[data-pagina]");
+    if (main) testiPagina(main).catch((errore) => console.error(errore));
+    contatti().catch((errore) => console.error(errore));
+    seEsiste("attivita", attivita);
     seEsiste("eventi-futuri", eventiFuturi);
     seEsiste("eventi-passati", eventiPassati);
     seEsiste("calendario", calendario);

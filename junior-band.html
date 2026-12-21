@@ -12,10 +12,11 @@
   <!-- Header e menu: si modificano in js/comune.js (uguali per tutte le pagine) -->
   <header id="header"></header>
 
-  <main>
+  <main data-pagina="junior-band">
+    <!-- I TESTI di questa pagina si scrivono nel file dati/pagine/junior-band.json -->
     <section class="testata">
       <h1>Junior Band</h1>
-      <p>La banda dei giovani musicisti.</p>
+      <p data-testo="sottotitolo"></p>
     </section>
 
     <!-- DESCRIZIONE DEL GRUPPO -->
@@ -23,10 +24,9 @@
       <div class="due-colonne">
         <div>
           <h2>Chi siamo</h2>
-          <p>[Testo provvisorio] La Junior Band è il primo passo per suonare insieme: riunisce gli allievi della scuola di musica che hanno imparato le basi dello strumento.</p>
-          <p>[Testo provvisorio] Il progetto aiuta i ragazzi a fare esperienza di gruppo, a esibirsi in pubblico e a prepararsi per entrare nella Banda musicale.</p>
+          <div data-paragrafi="descrizione"></div>
         </div>
-        <img src="img/foto/scuola-lezione.svg" alt="Junior Band">
+        <img data-foto="foto" alt="Junior Band">
       </div>
     </section>
 
@@ -36,14 +36,10 @@
       <div class="griglia" id="insegnanti" data-sezione="junior-band"></div>
     </section>
 
-    <!-- I MEMBRI: testi da completare -->
+    <!-- I RIQUADRI: si scrivono nel file dati/pagine (campo "riquadri") -->
     <section class="sezione">
       <h2>Il gruppo</h2>
-      <div class="griglia">
-        <div class="riquadro"><h3>A chi è rivolta</h3><p>[Testo provvisorio] Ragazzi dai 9 ai 16 anni, dopo almeno un anno di strumento.</p></div>
-        <div class="riquadro"><h3>Cosa facciamo</h3><p>[Testo provvisorio] Prove settimanali, saggi, concerti e uscite con la Banda.</p></div>
-        <div class="riquadro"><h3>Quando proviamo</h3><p>[Da inserire] Giorno, orario e sede.</p></div>
-      </div>
+      <div class="griglia" data-riquadri="riquadri"></div>
     </section>
 
     <!-- PROSSIMI EVENTI DEL GRUPPO: da dati/eventi.json (quelli con "sezione": "junior-band") -->

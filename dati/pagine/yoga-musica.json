@@ -1,0 +1,37 @@
+{
+  "sottotitolo": "Lo yoga accompagnato dalla musica dal vivo.",
+  "descrizione": "[Testo provvisorio] Un percorso che unisce la pratica dello yoga al suono degli strumenti suonati dal vivo, per un momento di rilassamento, respiro e ascolto.\n\n[Testo provvisorio] Le lezioni sono adatte a tutti, anche a chi non ha mai fatto yoga.",
+  "foto": "img/foto/scuola-lezione.svg",
+  "progetti": [
+    {
+      "titolo": "Lezioni settimanali",
+      "testo": "[Da inserire] Giorno, orario e sede."
+    },
+    {
+      "titolo": "Yoga al parco",
+      "testo": "[Testo provvisorio] In estate, lezioni all'aperto con musica dal vivo."
+    },
+    {
+      "titolo": "Suono e meditazione",
+      "testo": "[Da inserire] Incontri speciali con campane tibetane e altri strumenti."
+    }
+  ],
+  "faq": [
+    {
+      "domanda": "Devo avere già esperienza di yoga?",
+      "risposta": "[Testo provvisorio] No, le lezioni sono adatte anche ai principianti."
+    },
+    {
+      "domanda": "Cosa devo portare?",
+      "risposta": "[Testo provvisorio] Un tappetino, abiti comodi e una coperta leggera."
+    },
+    {
+      "domanda": "Quanto costa?",
+      "risposta": "[Da inserire] Costo della singola lezione o del pacchetto."
+    },
+    {
+      "domanda": "Posso fare una lezione di prova?",
+      "risposta": "[Testo provvisorio] Sì, la prima lezione è gratuita. Scrivici con il modulo qui sotto."
+    }
+  ]
+}
