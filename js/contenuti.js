@@ -8,6 +8,7 @@
 //   dati/insegnanti.json → gli insegnanti (con foto e palmares)
 //   dati/carosello.json  → le foto che scorrono nella home
 //   dati/galleria.json   → gli album della fotogallery
+//   dati/impostazioni.json → il logo (header, footer e icona del browser)
 //   dati/contatti.json   → email, telefono, indirizzo e social (footer e pagina Contatti)
 //   dati/pagine/*.json   → i testi descrittivi di ogni pagina (un file per pagina)
 // Questo file legge quei dati e li mette nelle pagine, nei punti
@@ -475,6 +476,29 @@ async function attivita(contenitore) {
     </a>`).join("");
 }
 
+// ---------- LOGO ----------
+// <img data-logo> → il logo scelto in dati/impostazioni.json (anche come icona della scheda)
+const LOGO_DI_RISERVA = "img/logo-provvisorio.svg";
+async function logo() {
+  let percorso = LOGO_DI_RISERVA;
+  try {
+    percorso = (await caricaDati("impostazioni.json")).logo || LOGO_DI_RISERVA;
+  } catch (errore) {
+    console.error(errore);
+  }
+  document.querySelectorAll("img[data-logo]").forEach((img) => {
+    img.src = percorso;
+    img.onerror = () => { if (!img.src.endsWith(LOGO_DI_RISERVA)) img.src = LOGO_DI_RISERVA; };
+  });
+  let icona = document.querySelector("link[rel='icon']");
+  if (!icona) {
+    icona = document.createElement("link");
+    icona.rel = "icon";
+    document.head.append(icona);
+  }
+  icona.href = percorso;
+}
+
 // ---------- CONTATTI ----------
 // <span data-contatto="email"> → si riempie con il valore di dati/contatti.json
 // <a data-contatto-link="facebook"> → link ai social (nascosto se vuoto)
@@ -507,6 +531,7 @@ caricaDati("sezioni.json")
     const main = document.querySelector("main[data-pagina]");
     if (main) testiPagina(main).catch((errore) => console.error(errore));
     contatti().catch((errore) => console.error(errore));
+    logo();
     seEsiste("attivita", attivita);
     seEsiste("eventi-futuri", eventiFuturi);
     seEsiste("eventi-passati", eventiPassati);

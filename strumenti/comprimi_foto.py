@@ -27,6 +27,10 @@ def comprimi(percorso):
 
     with Image.open(percorso) as originale:
         foto = ImageOps.exif_transpose(originale)  # verso giusto
+        # Le immagini "a tavolozza" (P) vanno convertite prima di rimpicciolirle,
+        # altrimenti si perde la trasparenza (importante per i loghi PNG)
+        if foto.mode == "P":
+            foto = foto.convert("RGBA" if "transparency" in foto.info else "RGB")
         rimpicciolita = max(foto.size) > LATO_MAX
         foto.thumbnail((LATO_MAX, LATO_MAX), Image.LANCZOS)
 
@@ -39,8 +43,9 @@ def comprimi(percorso):
             foto.save(temporaneo, "PNG", optimize=True)
 
     dopo = os.path.getsize(temporaneo)
-    # Si tiene la versione nuova solo se serve davvero (più piccola o rimpicciolita)
-    if rimpicciolita or dopo < prima * 0.9:
+    # Si tiene la versione nuova solo se pesa davvero meno
+    # (un PNG già ottimizzato, come un logo, a volte crescerebbe: in quel caso resta com'era)
+    if dopo < prima * 0.9 or (rimpicciolita and dopo < prima):
         os.replace(temporaneo, percorso)
         print(f"{percorso}: {prima // 1024} KB -> {dopo // 1024} KB")
     else:

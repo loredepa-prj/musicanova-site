@@ -8,6 +8,10 @@
 
 # Dove finiscono le foto caricate dal pannello
 media:
+  - name: logo
+    label: Logo
+    input: img/logo
+    output: img/logo
   - name: foto
     label: Foto
     input: img/foto
@@ -252,6 +256,14 @@ content:
               - { name: risposta, label: Risposta, type: text }
 
   # ---------------- IMPOSTAZIONI ----------------
+  - name: impostazioni
+    label: Logo
+    icon: Image01
+    type: file
+    path: dati/impostazioni.json
+    fields:
+      - { name: logo, label: Logo, type: image, options: { media: logo }, description: "Meglio un PNG con sfondo trasparente o un SVG, almeno 300 pixel di lato. Compare in alto, in fondo alla pagina e nella scheda del browser." }
+
   - name: contatti
     label: Contatti
     icon: Contact

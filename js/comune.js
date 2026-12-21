@@ -16,6 +16,11 @@ const MENU = [
   { gruppo: "", voci: [["Contatti", "contatti.html"]] },
 ];
 
+// ---------- LOGO ----------
+// Il logo NON si cambia qui: si carica dal pannello (voce "Logo") e il percorso sta
+// nel file dati/impostazioni.json. js/contenuti.js lo mette in header, footer e
+// nell'icona della scheda del browser.
+
 // ---------- CONTATTI ----------
 // Email, telefono, indirizzo e social NON si scrivono qui:
 // stanno nel file dati/contatti.json (js/contenuti.js li mette nel footer).
@@ -48,7 +53,7 @@ if (header) {
   header.className = "header";
   header.innerHTML = `
     <a href="index.html" class="logo">
-      <img src="img/logo-provvisorio.svg" alt="" class="logo-immagine">
+      <img data-logo alt="" class="logo-immagine">
       <span>MusiCanova<br><small>Possagno</small></span>
     </a>
     <button class="menu-bottone" id="menu-bottone" aria-expanded="false" aria-controls="menu">
@@ -99,7 +104,7 @@ if (footer) {
         </p>
       </div>
     </div>
-    <p class="footer-fondo">© ${new Date().getFullYear()} Associazione MusiCanova Possagno</p>
+    <p class="footer-fondo"><img data-logo alt="" class="footer-logo">© ${new Date().getFullYear()} Associazione MusiCanova Possagno</p>
   `;
 }
 

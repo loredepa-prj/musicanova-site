@@ -26,6 +26,7 @@ e mette le foto nuove in `img/foto/` (le foto degli insegnanti in `img/insegnant
 | `dati/corsi.json` | i corsi della scuola di musica (ognuno ha la sua pagina automatica) |
 | `dati/insegnanti.json` | insegnanti con foto, descrizione e palmares |
 | `dati/sezioni.json` | i gruppi e progetti con colore, icona e descrizione breve (riquadri "Le nostre attività") |
+| `dati/impostazioni.json` | il logo (header, footer e icona della scheda del browser); il file va in `img/logo/` |
 | `dati/contatti.json` | email, telefono, indirizzo e social (footer e pagina Contatti) |
 | `dati/pagine/*.json` | i testi descrittivi di ogni pagina: sottotitolo, presentazione, foto, riquadri, direttivo, domande frequenti |
 
